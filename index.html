@@ -217,7 +217,6 @@
       padding: 0 16px;
     }
 
-    /* Large Daily Promo Billboard (Synced via Cloud) */
     .promo-billboard {
       position: relative;
       background: linear-gradient(135deg, rgba(18, 25, 46, 0.96), rgba(9, 13, 26, 0.98));
@@ -869,7 +868,6 @@
   </header>
 
   <main>
-    <!-- Large Daily Promo Billboard (Synced from Cloud) -->
     <section id="promoBillboard" class="promo-billboard" aria-label="العروض اليومية">
       <span class="promo-billboard-badge">🔥 عروض اليوم</span>
       <div id="promoTitleText" class="promo-billboard-title">عروض وتنزيل ألعاب PlayStation اليومية</div>
@@ -1453,7 +1451,7 @@ GTA V | 96 | 3000"></textarea>
         .trim();
     }
 
-    const STORAGE_KEY = "ps_neon_arcade_state_v9";
+    const STORAGE_KEY = "ps_neon_arcade_state_v10";
     const PLATFORMS = ["PS5", "PS4", "PS3", "PS2"];
     const defaultColors = {
       preset: "cyber",
@@ -1492,7 +1490,7 @@ GTA V | 96 | 3000"></textarea>
       },
       colors: { ...defaultColors },
       cloud: {
-        binId: "",
+        binId: "6b2191491b791d55a1f62ad4",
         apiKey: ""
       },
       consoleStorageGB: 825,
@@ -1520,7 +1518,10 @@ GTA V | 96 | 3000"></textarea>
           shop: { ...defaultState.shop, ...(parsed.shop || {}) },
           promo: { ...defaultState.promo, ...(parsed.promo || {}) },
           colors: { ...defaultColors, ...(parsed.colors || {}) },
-          cloud: { ...defaultState.cloud, ...(parsed.cloud || {}) },
+          cloud: {
+            binId: (parsed.cloud && parsed.cloud.binId) ? parsed.cloud.binId : defaultState.cloud.binId,
+            apiKey: (parsed.cloud && parsed.cloud.apiKey) ? parsed.cloud.apiKey : ""
+          },
           games: Array.isArray(parsed.games) && parsed.games.length ? parsed.games : structuredClone(defaultState.games),
           cartIds: Array.isArray(parsed.cartIds) ? parsed.cartIds : []
         };
@@ -1554,9 +1555,7 @@ GTA V | 96 | 3000"></textarea>
       saveTimer = setTimeout(() => {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch {
-          // Ignore quota error silently so UI stays responsive
-        }
+        } catch {}
       }, 150);
     }
 
@@ -1650,7 +1649,7 @@ GTA V | 96 | 3000"></textarea>
       document.getElementById("setDefaultPrice").value = state.shop.defaultPrice;
       document.getElementById("singleGamePrice").value = state.shop.defaultPrice;
 
-      document.getElementById("cloudBinId").value = state.cloud.binId || "";
+      document.getElementById("cloudBinId").value = state.cloud.binId || defaultState.cloud.binId;
       document.getElementById("cloudApiKey").value = state.cloud.apiKey || "";
 
       document.getElementById("consoleStorageInput").value = state.consoleStorageGB;
@@ -1874,12 +1873,15 @@ GTA V | 96 | 3000"></textarea>
     };
 
     async function pullFromCloud(silent = false) {
-      const binId = (state.cloud.binId || "").trim();
+      const binId = (state.cloud.binId || defaultState.cloud.binId || "").trim();
       if (!binId) return;
       try {
         const headers = {};
         if (state.cloud.apiKey) headers["X-Master-Key"] = state.cloud.apiKey.trim();
-        const res = await fetch(`https://api.jsonbin.io/v3/b/${binId}/latest`, { headers });
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${binId}/latest?nocache=${Date.now()}`, {
+          headers,
+          cache: "no-store"
+        });
         if (!res.ok) throw new Error("fetch failed");
         const json = await res.json();
         const remote = json.record || {};
@@ -1898,14 +1900,14 @@ GTA V | 96 | 3000"></textarea>
         renderStorageAndCart();
         buildPlatformGridIfNeeded(activePlatform);
         applySearchFilterOnActiveGrid();
-        if (!silent) showToast("تم سحب أحدث البيانات من السحابة");
+        if (!silent) showToast("تم تحديث البيانات من السحابة");
       } catch {
-        if (!silent) showToast("تعذر السحب من السحابة");
+        if (!silent) showToast("تعذر السحب — تأكد أن الـ Bin عام (Public)");
       }
     }
 
     async function pushToCloud() {
-      const binId = (state.cloud.binId || "").trim();
+      const binId = (state.cloud.binId || defaultState.cloud.binId || "").trim();
       const apiKey = (state.cloud.apiKey || "").trim();
       if (!binId || !apiKey) {
         showToast("أدخل Bin ID و X-Master-Key أولاً");
@@ -2054,15 +2056,8 @@ GTA V | 96 | 3000"></textarea>
 
     document.getElementById("fastRefreshBtn").addEventListener("click", async () => {
       SoundFX.click();
-      if (state.cloud && state.cloud.binId) {
-        showToast("جاري جلب أحدث البيانات...");
-        await pullFromCloud(false);
-      } else {
-        markPlatformsDirty([activePlatform]);
-        buildPlatformGridIfNeeded(activePlatform);
-        applySearchFilterOnActiveGrid();
-        showToast("تم تحديث العرض");
-      }
+      showToast("جاري جلب أحدث البيانات...");
+      await pullFromCloud(false);
     });
 
     function syncStorageCapacity(val) {
@@ -2335,7 +2330,7 @@ GTA V | 96 | 3000"></textarea>
 
     document.getElementById("saveCloudConfigBtn").addEventListener("click", () => {
       SoundFX.success();
-      state.cloud.binId = document.getElementById("cloudBinId").value.trim();
+      state.cloud.binId = document.getElementById("cloudBinId").value.trim() || defaultState.cloud.binId;
       state.cloud.apiKey = document.getElementById("cloudApiKey").value.trim();
       scheduleSaveState();
       showToast("تم حفظ إعدادات الربط السحابي");
@@ -2460,7 +2455,7 @@ GTA V | 96 | 3000"></textarea>
     renderStorageAndCart();
     buildPlatformGridIfNeeded(activePlatform);
     applySearchFilterOnActiveGrid();
-    if (state.cloud.binId) pullFromCloud(true);
+    pullFromCloud(true);
   </script>
 </body>
 </html>
