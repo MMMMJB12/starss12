@@ -596,6 +596,16 @@
       margin-bottom: 14px;
     }
 
+    .console-prices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: #080d1a;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
     .field-group {
       display: flex;
       flex-direction: column;
@@ -974,7 +984,7 @@
           <span>←</span>
         </button>
         <button class="menu-line-btn" data-open-setting="shopPageModal" type="button">
-          <span>🏪 معلومات المتجر والأسعار وتغيير الرمز</span>
+          <span>🏪 معلومات المتجر وأسعار كل جهاز وتغيير الرمز</span>
           <span>←</span>
         </button>
         <button class="menu-line-btn" data-open-setting="colorsPageModal" type="button">
@@ -1027,11 +1037,11 @@
     </div>
   </div>
 
-  <!-- Setting Page 1: Shop, Prices & Changing Lock PIN -->
+  <!-- Setting Page 1: Shop, Per-Console Prices & Changing Lock PIN -->
   <div id="shopPageModal" class="modal-backdrop" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-header">
-        <h2>🏪 معلومات المتجر والأسعار وتغيير رمز القفل</h2>
+        <h2>🏪 معلومات المتجر وأسعار كل جهاز وتغيير الرمز</h2>
         <button class="btn btn-danger btn-sm" data-close-modal="shopPageModal" type="button">✖ إغلاق</button>
       </div>
       <div class="stack-fields">
@@ -1051,17 +1061,44 @@
           <label>العنوان</label>
           <input id="setAddr" type="text" />
         </div>
+
         <div class="field-group">
-          <label>سعر اللعبة الافتراضي (د.ع)</label>
-          <input id="setDefaultPrice" type="number" min="0" step="250" />
+          <label>💰 سعر اللعبة لكل جهاز على حدة (د.ع)</label>
+          <div class="console-prices-grid">
+            <div class="field-group">
+              <label for="pricePS5">سعر PS5</label>
+              <input id="pricePS5" type="number" min="0" step="250" />
+            </div>
+            <div class="field-group">
+              <label for="pricePS4">سعر PS4</label>
+              <input id="pricePS4" type="number" min="0" step="250" />
+            </div>
+            <div class="field-group">
+              <label for="pricePS3">سعر PS3</label>
+              <input id="pricePS3" type="number" min="0" step="250" />
+            </div>
+            <div class="field-group">
+              <label for="pricePS2">سعر PS2</label>
+              <input id="pricePS2" type="number" min="0" step="250" />
+            </div>
+          </div>
         </div>
+
+        <div class="field-group">
+          <label>تحديث أسعار الألعاب الحالية في الكتالوج حسب سعر كل جهاز؟</label>
+          <select id="applyPricesToExistingGames">
+            <option value="no">لا — استخدم السعر الجديد للألعاب المضافة لاحقاً فقط</option>
+            <option value="yes">نعم — حدّث أسعار الألعاب الحالية لكل جهاز بسعره الجديد</option>
+          </select>
+        </div>
+
         <div class="field-group">
           <label>تغيير رمز قفل لوحة الإعدادات (PIN الجديد)</label>
           <input id="setNewPin" type="text" placeholder="اكتب الرمز السري الجديد ثم اضغط حفظ" />
         </div>
       </div>
       <button id="saveShopSettingsBtn" class="btn btn-primary" style="width: 100%; justify-content: center;" type="button">
-        💾 حفظ البيانات وتغيير رمز القفل
+        💾 حفظ البيانات وأسعار الأجهزة وتغيير رمز القفل
       </button>
     </div>
   </div>
@@ -1122,7 +1159,7 @@
 
       <div class="stack-fields">
         <div class="field-group">
-          <label>القسم</label>
+          <label>القسم (يتحدث السعر تلقائياً حسب الجهاز المختار)</label>
           <select id="singleGamePlatform">
             <option value="PS5">PS5</option>
             <option value="PS4">PS4</option>
@@ -1140,7 +1177,7 @@
         </div>
         <div class="field-group">
           <label>السعر (د.ع)</label>
-          <input id="singleGamePrice" type="number" min="0" step="250" value="3000" />
+          <input id="singleGamePrice" type="number" min="0" step="250" value="4000" />
         </div>
         <div class="field-group">
           <label>رابط صورة خفيف (يُنصح به بدلاً من رفع ملف كبير)</label>
@@ -1190,7 +1227,7 @@
       </div>
       <div class="stack-fields">
         <div class="field-group">
-          <label>القسم المستهدف</label>
+          <label>القسم المستهدف (يأخذ السعر المضبوط لهذا الجهاز تلقائياً)</label>
           <select id="bulkPlatform">
             <option value="PS5">PS5</option>
             <option value="PS4">PS4</option>
@@ -1199,10 +1236,10 @@
           </select>
         </div>
         <div class="field-group">
-          <label>أسماء الألعاب (سطر لكل لعبة — مثال: اسم اللعبة أو اسم | حجم | سعر | رابط صورة)</label>
+          <label>أسماء الألعاب (سطر لكل لعبة — مثال: اسم اللعبة أو اسم | حجم | سعر مخصص | رابط صورة)</label>
           <textarea id="bulkGamesTextarea" rows="6" placeholder="Spider-Man 2
-God of War Ragnarok | 91 | 4000
-GTA V | 96 | 3000"></textarea>
+God of War Ragnarok | 91
+GTA V | 96"></textarea>
         </div>
       </div>
       <div style="display: flex; gap: 10px; flex-wrap: wrap;">
@@ -1232,7 +1269,7 @@ GTA V | 96 | 3000"></textarea>
         <button class="btn btn-danger btn-sm" data-close-modal="cloudSyncModal" type="button">✖ إغلاق</button>
       </div>
       <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 12px;">
-        عند ربط <strong>JSONBin.io</strong>، يقرأ الزبائن الألعاب والأسعار والألوان والعرض اليومي تلقائياً من السحابة، وكلما عدّلت شيئاً وضغطت <strong>نشر التحديث للزبائن</strong> يتحدث الموقع للجميع.
+        عند ربط <strong>JSONBin.io</strong>، يقرأ الزبائن الألعاب وأسعار كل جهاز والألوان والعرض اليومي تلقائياً من السحابة، وكلما عدّلت شيئاً وضغطت <strong>نشر التحديث للزبائن</strong> يتحدث الموقع للجميع.
       </p>
       <div class="stack-fields">
         <div class="field-group">
@@ -1451,7 +1488,7 @@ GTA V | 96 | 3000"></textarea>
         .trim();
     }
 
-    const STORAGE_KEY = "ps_neon_arcade_state_v10";
+    const STORAGE_KEY = "ps_neon_arcade_state_v11";
     const PLATFORMS = ["PS5", "PS4", "PS3", "PS2"];
     const defaultColors = {
       preset: "cyber",
@@ -1474,6 +1511,19 @@ GTA V | 96 | 3000"></textarea>
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
 
+    const defaultConsolePrices = {
+      PS5: 4000,
+      PS4: 3000,
+      PS3: 2000,
+      PS2: 1500
+    };
+
+    function getConsolePrice(platform) {
+      const p = state.shop?.consolePrices?.[platform];
+      if (p !== undefined && p !== null && p !== "") return Math.max(0, Number(p) || 0);
+      return defaultConsolePrices[platform] ?? 3000;
+    }
+
     const defaultState = {
       pin: "1234",
       shop: {
@@ -1481,7 +1531,7 @@ GTA V | 96 | 3000"></textarea>
         phone: "9647800000000",
         governorate: "النجف",
         address: "حي السلام - أربع شوارع",
-        defaultPrice: 3000
+        consolePrices: { ...defaultConsolePrices }
       },
       promo: {
         enabled: true,
@@ -1500,7 +1550,7 @@ GTA V | 96 | 3000"></textarea>
         { id: "g1", platform: "PS5", title: "Marvel's Spider-Man 2", sizeGB: 88, price: 4000, image: createPlaceholderCover("Spider-Man 2", "PS5") },
         { id: "g2", platform: "PS5", title: "God of War Ragnarök", sizeGB: 91, price: 4000, image: createPlaceholderCover("God of War Ragnarok", "PS5") },
         { id: "g4", platform: "PS4", title: "Grand Theft Auto V", sizeGB: 96, price: 3000, image: createPlaceholderCover("GTA V", "PS4") },
-        { id: "g5", platform: "PS4", title: "Red Dead Redemption 2", sizeGB: 105, price: 3500, image: createPlaceholderCover("RDR 2", "PS4") },
+        { id: "g5", platform: "PS4", title: "Red Dead Redemption 2", sizeGB: 105, price: 3000, image: createPlaceholderCover("RDR 2", "PS4") },
         { id: "g7", platform: "PS3", title: "God of War III", sizeGB: 42, price: 2000, image: createPlaceholderCover("God of War III", "PS3") },
         { id: "g9", platform: "PS2", title: "GTA San Andreas", sizeGB: 4.5, price: 1500, image: createPlaceholderCover("GTA San Andreas", "PS2") }
       ]
@@ -1511,11 +1561,19 @@ GTA V | 96 | 3000"></textarea>
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(defaultState);
         const parsed = JSON.parse(raw);
+        const mergedShop = {
+          ...defaultState.shop,
+          ...(parsed.shop || {}),
+          consolePrices: {
+            ...defaultConsolePrices,
+            ...((parsed.shop && parsed.shop.consolePrices) || {})
+          }
+        };
         return {
           ...structuredClone(defaultState),
           ...parsed,
           pin: parsed.pin ? String(parsed.pin) : defaultState.pin,
-          shop: { ...defaultState.shop, ...(parsed.shop || {}) },
+          shop: mergedShop,
           promo: { ...defaultState.promo, ...(parsed.promo || {}) },
           colors: { ...defaultColors, ...(parsed.colors || {}) },
           cloud: {
@@ -1636,6 +1694,11 @@ GTA V | 96 | 3000"></textarea>
       }
     }
 
+    function syncSingleGamePriceInput() {
+      const plat = document.getElementById("singleGamePlatform").value;
+      document.getElementById("singleGamePrice").value = getConsolePrice(plat);
+    }
+
     function renderHeaderAndSettingsInputs() {
       document.getElementById("displayShopName").textContent = state.shop.name;
       document.getElementById("displayGov").textContent = state.shop.governorate;
@@ -1646,8 +1709,13 @@ GTA V | 96 | 3000"></textarea>
       document.getElementById("setPhone").value = state.shop.phone;
       document.getElementById("setGov").value = state.shop.governorate;
       document.getElementById("setAddr").value = state.shop.address;
-      document.getElementById("setDefaultPrice").value = state.shop.defaultPrice;
-      document.getElementById("singleGamePrice").value = state.shop.defaultPrice;
+
+      document.getElementById("pricePS5").value = getConsolePrice("PS5");
+      document.getElementById("pricePS4").value = getConsolePrice("PS4");
+      document.getElementById("pricePS3").value = getConsolePrice("PS3");
+      document.getElementById("pricePS2").value = getConsolePrice("PS2");
+
+      syncSingleGamePriceInput();
 
       document.getElementById("cloudBinId").value = state.cloud.binId || defaultState.cloud.binId;
       document.getElementById("cloudApiKey").value = state.cloud.apiKey || "";
@@ -1888,7 +1956,17 @@ GTA V | 96 | 3000"></textarea>
         if (Array.isArray(remote.games) && remote.games.length) {
           state.games = remote.games;
         }
-        if (remote.shop) state.shop = { ...state.shop, ...remote.shop };
+        if (remote.shop) {
+          state.shop = {
+            ...state.shop,
+            ...remote.shop,
+            consolePrices: {
+              ...defaultConsolePrices,
+              ...(state.shop.consolePrices || {}),
+              ...(remote.shop.consolePrices || {})
+            }
+          };
+        }
         if (remote.promo) state.promo = { ...state.promo, ...remote.promo };
         if (remote.colors) state.colors = { ...state.colors, ...remote.colors };
         rebuildGameIndex();
@@ -1988,7 +2066,10 @@ GTA V | 96 | 3000"></textarea>
     function openModal(id) {
       SoundFX.click();
       if (id === "cartModal") renderCartModalList();
-      if (id === "singleGamePageModal") renderManageGamesList();
+      if (id === "singleGamePageModal") {
+        syncSingleGamePriceInput();
+        renderManageGamesList();
+      }
       document.getElementById(id).classList.add("open");
     }
     function closeModal(id) {
@@ -2110,7 +2191,28 @@ GTA V | 96 | 3000"></textarea>
       state.shop.phone = document.getElementById("setPhone").value.trim() || state.shop.phone;
       state.shop.governorate = document.getElementById("setGov").value.trim() || state.shop.governorate;
       state.shop.address = document.getElementById("setAddr").value.trim() || state.shop.address;
-      state.shop.defaultPrice = Math.max(0, Number(document.getElementById("setDefaultPrice").value || 0));
+
+      state.shop.consolePrices = {
+        PS5: Math.max(0, Number(document.getElementById("pricePS5").value || 0)),
+        PS4: Math.max(0, Number(document.getElementById("pricePS4").value || 0)),
+        PS3: Math.max(0, Number(document.getElementById("pricePS3").value || 0)),
+        PS2: Math.max(0, Number(document.getElementById("pricePS2").value || 0))
+      };
+
+      const applyExisting = document.getElementById("applyPricesToExistingGames").value === "yes";
+      if (applyExisting) {
+        state.games.forEach(g => {
+          g.price = getConsolePrice(g.platform);
+        });
+        rebuildGameIndex();
+        markPlatformsDirty(PLATFORMS);
+        PLATFORMS.forEach(p => {
+          buildPlatformGridIfNeeded(p);
+        });
+        applySearchFilterOnActiveGrid();
+        renderManageGamesList();
+        renderCartModalList();
+      }
 
       const newPin = document.getElementById("setNewPin").value.trim();
       if (newPin) {
@@ -2120,7 +2222,7 @@ GTA V | 96 | 3000"></textarea>
         showToast(`تم الحفظ وتغيير رمز القفل إلى (${newPin})`);
       } else {
         SoundFX.success();
-        showToast("تم حفظ إعدادات المتجر");
+        showToast("تم حفظ إعدادات المتجر وأسعار الأجهزة");
       }
 
       scheduleSaveState();
@@ -2174,6 +2276,7 @@ GTA V | 96 | 3000"></textarea>
     document.getElementById("singleGameTitle").addEventListener("input", () => updateSingleGameSmartSize(false));
     document.getElementById("singleGamePlatform").addEventListener("change", () => {
       SoundFX.click();
+      syncSingleGamePriceInput();
       updateSingleGameSmartSize(true);
     });
     document.getElementById("singleGameSize").addEventListener("input", () => {
@@ -2215,7 +2318,8 @@ GTA V | 96 | 3000"></textarea>
       const title = cleanDisplayTitle(rawTitle) || rawTitle;
       const platform = document.getElementById("singleGamePlatform").value;
       const sizeGB = Math.max(0.5, Number(document.getElementById("singleGameSize").value || SmartSizeAI.estimateGB(title, platform)));
-      const price = Math.max(0, Number(document.getElementById("singleGamePrice").value || state.shop.defaultPrice));
+      const rawPrice = document.getElementById("singleGamePrice").value;
+      const price = rawPrice !== "" ? Math.max(0, Number(rawPrice) || 0) : getConsolePrice(platform);
       let image = document.getElementById("singleGameImgUrl").value.trim();
       const fileInput = document.getElementById("singleGameImgFile");
 
@@ -2270,6 +2374,7 @@ GTA V | 96 | 3000"></textarea>
       }
 
       const platform = document.getElementById("bulkPlatform").value;
+      const consolePrice = getConsolePrice(platform);
       const progressBox = document.getElementById("importProgressBox");
       const progressFill = document.getElementById("importProgressFill");
       const statusText = document.getElementById("importStatusText");
@@ -2292,7 +2397,7 @@ GTA V | 96 | 3000"></textarea>
           const parts = rawLines[idx].split("|").map(p => p.trim());
           const title = cleanDisplayTitle(parts[0]) || `Game ${idx + 1}`;
           const sizeGB = parts[1] ? Math.max(0.5, Number(parts[1]) || SmartSizeAI.estimateGB(title, platform)) : SmartSizeAI.estimateGB(title, platform);
-          const price = parts[2] !== undefined && parts[2] !== "" ? Math.max(0, Number(parts[2]) || 0) : state.shop.defaultPrice;
+          const price = parts[2] !== undefined && parts[2] !== "" ? Math.max(0, Number(parts[2]) || 0) : consolePrice;
           const image = parts[3] || createPlaceholderCover(title, platform);
 
           newGames.push({
@@ -2358,7 +2463,17 @@ GTA V | 96 | 3000"></textarea>
         const text = await file.text();
         const data = JSON.parse(text);
         if (Array.isArray(data.games)) state.games = data.games;
-        if (data.shop) state.shop = { ...state.shop, ...data.shop };
+        if (data.shop) {
+          state.shop = {
+            ...state.shop,
+            ...data.shop,
+            consolePrices: {
+              ...defaultConsolePrices,
+              ...(state.shop.consolePrices || {}),
+              ...(data.shop.consolePrices || {})
+            }
+          };
+        }
         if (data.promo) state.promo = { ...state.promo, ...data.promo };
         if (data.colors) state.colors = { ...state.colors, ...data.colors };
         rebuildGameIndex();
