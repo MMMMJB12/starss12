@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة ألعاب PlayStation الاحترافية</title>
+  <style>
+    :root {
+      --bg-dark: #070912;
+      --bg-card: #0e1324;
+      --bg-panel: #12192e;
+      --bg-drawer: #0c1122;
+      --text-main: #f4f7ff;
+      --text-muted: #98a5c6;
+      --ps-blue: #0070d1;
+      --neon-1: #00f0ff;
+      --neon-2: #ff007a;
+      --neon-3: #00ff88;
+      --danger: #ef4444;
+      --border-soft: rgba(255, 255, 255, 0.12);
+    }
+
+    @keyframes neonCycle {
+      0% {
+        border-color: var(--neon-1);
+        box-shadow: 0 0 8px color-mix(in srgb, var(--neon-1) 35%, transparent);
+      }
+      50% {
+        border-color: var(--neon-2);
+        box-shadow: 0 0 8px color-mix(in srgb, var(--neon-2) 35%, transparent);
+      }
+      100% {
+        border-color: var(--neon-3);
+        box-shadow: 0 0 8px color-mix(in srgb, var(--neon-3) 35%, transparent);
+      }
+    }
+
+    body.importing .game-card,
+    body.importing .platform-tab.active {
+      animation: none !important;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #121d3d 0%, var(--bg-dark) 58%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 145px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 13, 26, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 14px 20px;
+    }
+
+    .header-top {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hamburger-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--neon-1);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    body.admin-mode .hamburger-btn {
+      display: flex;
+    }
+
+    .hamburger-btn span {
+      width: 24px;
+      height: 3px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--neon-1), var(--neon-2));
+      display: block;
+    }
+
+    .shop-title h1 {
+      font-size: 1.25rem;
+    }
+
+    .shop-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      transition: transform 0.12s, border-color 0.12s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--neon-1);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--ps-blue), var(--neon-1));
+      color: #050914;
+      border: none;
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #059669, #10b981);
+      border: none;
+    }
+
+    .btn-neon {
+      background: linear-gradient(135deg, var(--neon-2), #7b2cbf);
+      border: none;
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+    }
+
+    .platform-nav {
+      max-width: 1360px;
+      margin: 14px auto 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 12px;
+    }
+
+    .platform-tab {
+      background: rgba(16, 23, 44, 0.9);
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.14s;
+      will-change: transform;
+    }
+
+    .platform-tab .code-name {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      display: block;
+    }
+
+    .platform-tab .sub-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .platform-tab.active {
+      background: linear-gradient(145deg, color-mix(in srgb, var(--neon-1) 20%, transparent), color-mix(in srgb, var(--neon-2) 15%, transparent));
+      animation: neonCycle 4.2s linear infinite;
+      transform: translateY(-2px);
+    }
+
+    main {
+      max-width: 1360px;
+      margin: 20px auto 0;
+      padding: 0 20px;
+    }
+
+    .panel-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    input, select, textarea {
+      background: #080c18;
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      outline: none;
+      width: 100%;
+    }
+
+    input[type="color"] {
+      padding: 4px;
+      height: 40px;
+      width: 66px;
+      cursor: pointer;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--neon-1);
+    }
+
+    .storage-bar-wrap {
+      width: 100%;
+      height: 14px;
+      background: #070a14;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin: 8px 0;
+    }
+
+    .storage-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--neon-1), var(--ps-blue), var(--neon-2));
+      transition: width 0.16s ease;
+    }
+
+    .storage-bar-fill.over {
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+    }
+
+    .reward-badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--neon-3) 15%, transparent);
+      border: 1px solid color-mix(in srgb, var(--neon-3) 45%, transparent);
+      color: var(--neon-3);
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-wrap {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .platform-grid-container {
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      contain: layout style;
+    }
+
+    .platform-grid-container.active-grid {
+      display: grid;
+    }
+
+    .game-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid var(--neon-1);
+      animation: neonCycle 5s linear infinite;
+      contain: layout paint;
+    }
+
+    .game-cover-wrap {
+      position: relative;
+      width: 100%;
+      height: 245px;
+      background: #060913;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .game-cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .platform-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(7, 9, 18, 0.92);
+      border: 1px solid var(--neon-1);
+      color: var(--neon-1);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      z-index: 2;
+    }
+
+    .game-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .game-title {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .game-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .game-size {
+      color: var(--neon-1);
+      font-weight: 700;
+    }
+
+    .game-price {
+      color: var(--neon-3);
+      font-weight: 800;
+    }
+
+    .add-game-btn {
+      width: 100%;
+      justify-content: center;
+      margin-top: auto;
+    }
+
+    .add-game-btn.selected {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      border: none;
+    }
+
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(9, 14, 28, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 2px solid var(--neon-1);
+      padding: 10px 18px 12px;
+      box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .bottom-dock-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dock-storage-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dock-storage-input-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .dock-storage-input-group input,
+    .dock-storage-input-group select {
+      width: auto;
+      padding: 6px 10px;
+      font-size: 0.84rem;
+    }
+
+    .dock-bar-progress {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .dock-bar-progress .storage-bar-wrap {
+      height: 12px;
+      margin: 0;
+    }
+
+    .dock-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cart-summary {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 65;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-drawer);
+      border-left: 2px solid var(--neon-1);
+      z-index: 70;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 18px;
+    }
+
+    .drawer-backdrop.open .side-drawer {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .top-pin-bar {
+      background: #080d1b;
+      border: 1px solid color-mix(in srgb, var(--neon-1) 45%, transparent);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .top-pin-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .menu-lines-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .menu-line-btn {
+      width: 100%;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: var(--text-main);
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: right;
+      transition: border-color 0.18s, transform 0.14s;
+    }
+
+    .menu-line-btn:hover {
+      border-color: var(--neon-1);
+      transform: translateX(-3px);
+    }
+
+    .stack-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-group label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--border-soft);
+      margin: 18px 0;
+    }
+
+    .manage-games-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-left: 4px;
+    }
+
+    .manage-game-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #080d1a;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .manage-game-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .manage-game-name {
+      font-size: 0.9rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .manage-game-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .import-progress-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      background: #070b16;
+      border: 1px solid var(--neon-1);
+      border-radius: 12px;
+    }
+
+    .import-progress-box.active {
+      display: block;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--neon-1), var(--neon-3));
+      transition: width 0.15s linear;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.84);
+      backdrop-filter: blur(5px);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 610px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-panel);
+      border: 2px solid var(--neon-1);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+      position: sticky;
+      top: 0;
+      background: var(--bg-panel);
+      z-index: 2;
+    }
+
+    .cart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #090e1c;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 82px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #0d162c;
+      border: 1px solid var(--neon-1);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      z-index: 110;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.18s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding-bottom: 185px;
+      }
+      .platform-nav {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .platform-grid-container {
+        grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      }
+      .game-cover-wrap {
+        height: 205px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <header>
+    <div class="header-top">
+      <div class="brand-area">
+        <!-- Visible ONLY when ?admin=1 is in URL -->
+        <button id="hamburgerBtn" class="hamburger-btn" title="لوحة الإدارة" aria-label="لوحة الإدارة">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div class="shop-title">
+          <h1 id="displayShopName">مركز ألعاب PlayStation</h1>
+          <div class="shop-meta">
+            المحافظة: <span id="displayGov">النجف</span> | العنوان: <span id="displayAddr">حي السلام - أربع شوارع</span> | واتساب: <span id="displayPhone">9647800000000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="soundToggleBtn" class="btn btn-sm" type="button">🔊 الصوت: مفعّل</button>
+        <button id="openRequestGameBtn" class="btn btn-neon btn-sm" type="button">➕ طلب لعبة غير متوفرة</button>
+        <button id="openShareBtn" class="btn btn-primary btn-sm" type="button">🎁 مشاركة وألعاب مجانية</button>
+      </div>
+    </div>
+
+    <nav class="platform-nav" aria-label="أقسام الأجهزة">
+      <button class="platform-tab active" data-platform="PS5" type="button">
+        <span class="code-name">PS5</span>
+        <span class="sub-label">ألعاب PlayStation 5</span>
+      </button>
+      <button class="platform-tab" data-platform="PS4" type="button">
+        <span class="code-name">PS4</span>
+        <span class="sub-label">ألعاب PlayStation 4</span>
+      </button>
+      <button class="platform-tab" data-platform="PS3" type="button">
+        <span class="code-name">PS3</span>
+        <span class="sub-label">ألعاب PlayStation 3</span>
+      </button>
+      <button class="platform-tab" data-platform="PS2" type="button">
+        <span class="code-name">PS2</span>
+        <span class="sub-label">ألعاب PlayStation 2</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="panel-box">
+      <div class="panel-title">
+        <span>🎁 مشاركة الموقع وألعاب مجانية</span>
+        <span id="freeGamesCountBadge" class="reward-badge">ألعاب مجانية: 0</span>
+      </div>
+      <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 12px;">
+        شارك الموقع مع أصدقائك واحصل على <strong>لعبة مجانية</strong> مقابل كل صديق يشارك (5 أصدقاء = 5 ألعاب مجانية)، وأرسل طلبك عبر واتساب ليُحفظ حقك.
+      </p>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button id="quickShareBtn" class="btn btn-primary btn-sm" type="button">📤 مشاركة الآن (+1 لعبة مجانية)</button>
+        <button id="claimFreeWhatsappBtn" class="btn btn-whatsapp btn-sm" type="button">💬 إرسال الألعاب المجانية واتساب</button>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <input id="searchGameInput" type="text" placeholder="ابحث عن اسم لعبة ضمن القسم الحالي..." />
+      </div>
+      <div style="font-size: 0.88rem; color: var(--text-muted);">
+        القسم: <strong id="activePlatformLabel" style="color: var(--neon-1);">PS5</strong> | الألعاب المعروضة: <strong id="gamesCountLabel">0</strong>
+      </div>
+    </div>
+
+    <div id="gridsWrapper">
+      <section id="grid-PS5" class="platform-grid-container active-grid"></section>
+      <section id="grid-PS4" class="platform-grid-container"></section>
+      <section id="grid-PS3" class="platform-grid-container"></section>
+      <section id="grid-PS2" class="platform-grid-container"></section>
+    </div>
+  </main>
+
+  <div class="bottom-dock">
+    <div class="bottom-dock-inner">
+      <div class="dock-storage-row">
+        <div class="dock-storage-input-group">
+          <label for="consoleStorageInput" style="font-size: 0.82rem; font-weight: 800; color: var(--neon-1);">
+            💾 ذاكرة الجهاز (GB):
+          </label>
+          <input id="consoleStorageInput" type="number" min="16" max="16000" step="1" style="width: 95px;" />
+          <select id="presetStorageSelect">
+            <option value="">سعات</option>
+            <option value="250">250 GB</option>
+            <option value="500">500 GB</option>
+            <option value="825">825 GB</option>
+            <option value="1000">1000 GB</option>
+            <option value="2000">2000 GB</option>
+          </select>
+        </div>
+
+        <div class="dock-bar-progress">
+          <div class="storage-bar-wrap">
+            <div id="storageBarFill" class="storage-bar-fill"></div>
+          </div>
+        </div>
+
+        <span id="storageBadge" class="reward-badge">0 / 825 GB</span>
+      </div>
+
+      <div class="dock-main-row">
+        <div class="cart-summary">
+          <span>🛒 الألعاب: <strong id="cartCountText">0</strong></span>
+          <span>📦 المختار: <strong id="usedStorageText">0 GB</strong></span>
+          <span>📂 المتبقي: <strong id="freeStorageText">825 GB</strong></span>
+          <span>💰 السعر: <strong id="cartPriceText">0 د.ع</strong></span>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="clearCartBtn" class="btn btn-danger btn-sm" type="button">تفريغ</button>
+          <button id="openCartModalBtn" class="btn btn-primary btn-sm" type="button">📋 السلة والرقم التسلسلي</button>
+          <button id="directWhatsappOrderBtn" class="btn btn-whatsapp btn-sm" type="button">📲 إرسال واتساب مباشرة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Side Drawer (Only accessible via ?admin=1) -->
+  <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true">
+    <aside class="side-drawer" role="dialog" aria-label="لوحة الإدارة">
+      <div class="drawer-header">
+        <h2>☰ لوحة الإدارة</h2>
+        <button id="closeDrawerBtn" class="btn btn-danger btn-sm" type="button">✖ إغلاق</button>
+      </div>
+
+      <div class="top-pin-bar">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 0.85rem; font-weight: 800;">🔑 رمز الدخول للإعدادات:</span>
+          <span id="pinStatusBadge" class="reward-badge" style="padding: 3px 9px; font-size: 0.76rem;">مقفلة</span>
+        </div>
+        <div class="top-pin-row">
+          <input id="drawerPinInput" type="password" placeholder="أدخل رمز PIN" />
+          <button id="drawerUnlockBtn" class="btn btn-primary btn-sm" type="button">فتح</button>
+          <button id="drawerLockBtn" class="btn btn-danger btn-sm" type="button" style="display: none;">قفل</button>
+        </div>
+      </div>
+
+      <div id="menuLinesList" class="menu-lines-list" style="opacity: 0.55; pointer-events: none;">
+        <button class="menu-line-btn" data-open-setting="shopPageModal" type="button">
+          <span>🏪 معلومات المتجر والأسعار وتغيير الرمز</span>
+          <span>←</span>
+        </button>
+        <button class="menu-line-btn" data-open-setting="colorsPageModal" type="button">
+          <span>🌈 ألوان الموقع والنيون المتقلب</span>
+          <span>←</span>
+        </button>
+        <button class="menu-line-btn" data-open-setting="singleGamePageModal" type="button">
+          <span>🎮 إضافة وحذف الألعاب</span>
+          <span>←</span>
+        </button>
+        <button class="menu-line-btn" data-open-setting="bulkGamePageModal" type="button">
+          <span>📦 إضافة مجموعة ألعاب وصور (شريط تحميل)</span>
+          <span>←</span>
+        </button>
+        <button class="menu-line-btn" data-open-setting="cloudSyncModal" type="button">
+          <span>☁️ المزامنة السحابية والنسخ الاحتياطي</span>
+          <span>←</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Setting Page 1: Shop, Prices & Changing Lock PIN -->
+  <div id="shopPageModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🏪 معلومات المتجر والأسعار وتغيير رمز القفل</h2>
+        <button class="btn btn-danger btn-sm" data-close-modal="shopPageModal" type="button">✖ إغلاق</button>
+      </div>
+      <div class="stack-fields">
+        <div class="field-group">
+          <label>اسم المتجر</label>
+          <input id="setShopName" type="text" />
+        </div>
+        <div class="field-group">
+          <label>رقم الواتساب</label>
+          <input id="setPhone" type="text" />
+        </div>
+        <div class="field-group">
+          <label>المحافظة</label>
+          <input id="setGov" type="text" />
+        </div>
+        <div class="field-group">
+          <label>العنوان</label>
+          <input id="setAddr" type="text" />
+        </div>
+        <div class="field-group">
+          <label>سعر اللعبة الافتراضي (د.ع)</label>
+          <input id="setDefaultPrice" type="number" min="0" step="250" />
+        </div>
+        <div class="field-group">
+          <label>تغيير رمز قفل لوحة الإعدادات (PIN الجديد)</label>
+          <input id="setNewPin" type="text" placeholder="اكتب الرمز السري الجديد ثم اضغط حفظ" />
+        </div>
+      </div>
+      <button id="saveShopSettingsBtn" class="btn btn-primary" style="width: 100%; justify-content: center;" type="button">
+        💾 حفظ البيانات وتغيير رمز القفل
+      </button>
+    </div>
+  </div>
+
+  <!-- Setting Page 2: Colors -->
+  <div id="colorsPageModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🌈 ألوان الموقع والنيون المتقلب</h2>
+        <button class="btn btn-danger btn-sm" data-close-modal="colorsPageModal" type="button">✖ إغلاق</button>
+      </div>
+      <div class="stack-fields">
+        <div class="field-group">
+          <label>ثيم جاهز</label>
+          <select id="neonPresetSelect">
+            <option value="custom">تخصيص يدوي</option>
+            <option value="cyber">سايبر أزرق × وردي نيون</option>
+            <option value="matrix">أخضر نيون × بنفسجي</option>
+            <option value="crimson">أحمر نيون × أزرق كهربائي</option>
+            <option value="gold">ذهبي نيون × فيروزي</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>لون النيون الأول</label>
+          <input id="colorNeon1" type="color" />
+        </div>
+        <div class="field-group">
+          <label>لون النيون الثاني</label>
+          <input id="colorNeon2" type="color" />
+        </div>
+        <div class="field-group">
+          <label>لون النيون الثالث</label>
+          <input id="colorNeon3" type="color" />
+        </div>
+        <div class="field-group">
+          <label>خلفية الموقع</label>
+          <input id="colorBgDark" type="color" />
+        </div>
+        <div class="field-group">
+          <label>خلفية بطاقات الألعاب</label>
+          <input id="colorBgCard" type="color" />
+        </div>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button id="saveColorsBtn" class="btn btn-neon" style="flex: 1; justify-content: center;" type="button">🎨 حفظ الألوان</button>
+        <button id="resetColorsBtn" class="btn" type="button">↺ افتراضي</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Setting Page 3: Add & Delete Games -->
+  <div id="singleGamePageModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🎮 إضافة وحذف الألعاب</h2>
+        <button class="btn btn-danger btn-sm" data-close-modal="singleGamePageModal" type="button">✖ إغلاق</button>
+      </div>
+
+      <div class="stack-fields">
+        <div class="field-group">
+          <label>القسم</label>
+          <select id="singleGamePlatform">
+            <option value="PS5">PS5</option>
+            <option value="PS4">PS4</option>
+            <option value="PS3">PS3</option>
+            <option value="PS2">PS2</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>اسم اللعبة (يقدّر الحجم تلقائياً أثناء الكتابة)</label>
+          <input id="singleGameTitle" type="text" placeholder="مثال: God of War Ragnarok" />
+        </div>
+        <div class="field-group">
+          <label>المساحة التقديرية (GB)</label>
+          <input id="singleGameSize" type="number" min="0.5" max="500" step="0.5" value="65" />
+        </div>
+        <div class="field-group">
+          <label>السعر (د.ع)</label>
+          <input id="singleGamePrice" type="number" min="0" step="250" value="3000" />
+        </div>
+        <div class="field-group">
+          <label>رابط صورة أو ملف صورة</label>
+          <input id="singleGameImgUrl" type="text" placeholder="https://... أو اتركه لغلاف تلقائي" />
+          <input id="singleGameImgFile" type="file" accept="image/*" />
+        </div>
+      </div>
+
+      <button id="addSingleGameBtn" class="btn btn-whatsapp" style="width: 100%; justify-content: center;" type="button">
+        ➕ إضافة اللعبة إلى الكتالوج
+      </button>
+
+      <hr class="section-divider" />
+
+      <div class="panel-title">
+        <span>🗑️ حذف الألعاب الموجودة</span>
+        <span id="manageGamesCountBadge" class="reward-badge">0 لعبة</span>
+      </div>
+
+      <div class="stack-fields">
+        <div class="field-group">
+          <label>تصفية حسب الجهاز</label>
+          <select id="manageFilterPlatform">
+            <option value="ALL">جميع الأجهزة</option>
+            <option value="PS5">PS5</option>
+            <option value="PS4">PS4</option>
+            <option value="PS3">PS3</option>
+            <option value="PS2">PS2</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>بحث لحذف لعبة محددة</label>
+          <input id="manageSearchInput" type="text" placeholder="اكتب اسم اللعبة لحذفها..." />
+        </div>
+      </div>
+
+      <div id="manageGamesList" class="manage-games-list"></div>
+    </div>
+  </div>
+
+  <!-- Setting Page 4: Bulk Add -->
+  <div id="bulkGamePageModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>📦 إضافة مجموعة ألعاب وصور (شريط تحميل)</h2>
+        <button class="btn btn-danger btn-sm" data-close-modal="bulkGamePageModal" type="button">✖ إغلاق</button>
+      </div>
+      <div class="stack-fields">
+        <div class="field-group">
+          <label>القسم المستهدف</label>
+          <select id="bulkPlatform">
+            <option value="PS5">PS5</option>
+            <option value="PS4">PS4</option>
+            <option value="PS3">PS3</option>
+            <option value="PS2">PS2</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>رفع عدة صور دفعة واحدة (اختياري)</label>
+          <input id="bulkImagesInput" type="file" accept="image/*" multiple />
+        </div>
+        <div class="field-group">
+          <label>أسماء الألعاب (سطر لكل لعبة — مثال: اسم اللعبة أو اسم | حجم | سعر | صورة)</label>
+          <textarea id="bulkGamesTextarea" rows="6" placeholder="Spider-Man 2
+God of War Ragnarok | 91 | 4000
+GTA V | 96 | 3000"></textarea>
+        </div>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button id="addBulkGamesBtn" class="btn btn-whatsapp" style="flex: 1; justify-content: center;" type="button">
+          ⚡ بدء الإضافة مع شريط التحميل
+        </button>
+        <button id="fillSample200Btn" class="btn" type="button">🧪 توليد 200 سطر تجربة</button>
+      </div>
+
+      <div id="importProgressBox" class="import-progress-box">
+        <div style="display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 800;">
+          <span id="importStatusText">جاري التحميل...</span>
+          <span id="importPercentText">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="importProgressFill" class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Setting Page 5: Cloud Sync (JSONBin) & Backup -->
+  <div id="cloudSyncModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>☁️ المزامنة السحابية والنسخ الاحتياطي</h2>
+        <button class="btn btn-danger btn-sm" data-close-modal="cloudSyncModal" type="button">✖ إغلاق</button>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 12px;">
+        عند ربط <strong>JSONBin.io</strong>، يقرأ الزبائن الألعاب والأسعار والألوان تلقائياً من السحابة، وكلما عدّلت شيئاً وضغطت <strong>نشر للزبائن</strong> يتحدث الموقع للجميع دون إعادة رفع ملفات GitHub.
+      </p>
+      <div class="stack-fields">
+        <div class="field-group">
+          <label>Bin ID (معرّف المخزن السحابي)</label>
+          <input id="cloudBinId" type="text" placeholder="مثال: 66f12345acd19..." />
+        </div>
+        <div class="field-group">
+          <label>X-Master-Key (مفتاح النشر من حسابك)</label>
+          <input id="cloudApiKey" type="password" placeholder="$2a$10$..." />
+        </div>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+        <button id="saveCloudConfigBtn" class="btn btn-primary btn-sm" type="button">💾 حفظ الربط</button>
+        <button id="pushCloudBtn" class="btn btn-whatsapp btn-sm" type="button">⬆️ نشر التحديث للزبائن الآن</button>
+        <button id="pullCloudBtn" class="btn btn-neon btn-sm" type="button">⬇️ سحب من السحابة</button>
+      </div>
+      <hr class="section-divider" />
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button id="exportJsonBtn" class="btn btn-sm" type="button">📤 تصدير نسخة JSON</button>
+        <label class="btn btn-sm" style="cursor: pointer;">
+          📥 استيراد نسخة JSON
+          <input id="importJsonFile" type="file" accept="application/json" style="display: none;" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>🛒 سلة الألعاب وبيانات الجهاز</h2>
+        <button class="btn btn-danger btn-sm" data-close-modal="cartModal" type="button">✖ إغلاق</button>
+      </div>
+      <div class="stack-fields">
+        <div class="field-group">
+          <label>نوع الجهاز</label>
+          <select id="customerConsoleType">
+            <option value="PS5">PlayStation 5 (PS5)</option>
+            <option value="PS4">PlayStation 4 (PS4)</option>
+            <option value="PS3">PlayStation 3 (PS3)</option>
+            <option value="PS2">PlayStation 2 (PS2)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>ذاكرة الجهاز (GB)</label>
+          <input id="modalStorageInput" type="number" min="16" max="16000" />
+        </div>
+        <div class="field-group">
+          <label>الرقم التسلسلي للجهاز (Serial Number)</label>
+          <input id="customerSerialInput" type="text" placeholder="مثال: SN-592014" />
+        </div>
+        <div class="field-group">
+          <label>اسم الزبون (اختياري)</label>
+          <input id="customerNameInput" type="text" placeholder="اكتب اسمك" />
+        </div>
+      </div>
+      <div id="cartItemsContainer" class="cart-list"></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <div>إجمالي الحجم: <strong id="modalTotalSize">0 GB</strong></div>
+          <div>إجمالي السعر: <strong id="modalTotalPrice">0 د.ع</strong></div>
+        </div>
+        <button id="sendOrderWhatsappBtn" class="btn btn-whatsapp" type="button">📲 إرسال الطلب عبر واتساب</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Request Missing Game Modal -->
+  <div id="requestGameModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <h2>➕ طلب توفير لعبة غير موجودة</h2>
+        <button class="btn btn-danger btn-sm" data-close-modal="requestGameModal" type="button">✖ إغلاق</button>
+      </div>
+      <div class="stack-fields">
+        <div class="field-group">
+          <label>اسم اللعبة المطلوبة</label>
+          <input id="missingGameName" type="text" placeholder="اكتب اسم اللعبة" />
+        </div>
+        <div class="field-group">
+          <label>الجهاز</label>
+          <select id="missingGamePlatform">
+            <option value="PS5">PS5</option>
+            <option value="PS4">PS4</option>
+            <option value="PS3">PS3</option>
+            <option value="PS2">PS2</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>ملاحظات (اختياري)</label>
+          <input id="missingGameNotes" type="text" placeholder="مثال: تعريب / نسخة كاملة" />
+        </div>
+      </div>
+      <button id="sendMissingGameBtn" class="btn btn-whatsapp" style="width: 100%; justify-content: center;" type="button">
+        📲 إرسال الطلب إلى واتساب المتجر
+      </button>
+    </div>
+  </div>
+
+  <!-- Share Modal -->
+  <div id="shareModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-card" style="max-width: 520px;">
+      <div class="modal-header">
+        <h2>🎁 مشاركة الموقع وألعاب مجانية</h2>
+        <button class="btn btn-danger btn-sm" data-close-modal="shareModal" type="button">✖ إغلاق</button>
+      </div>
+      <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 14px;">
+        كل صديق تشارك معه الموقع يمنحك <strong>لعبة مجانية</strong> في رصيدك (5 أصدقاء = 5 ألعاب مجانية).
+      </p>
+      <div style="display: flex; gap: 8px; margin-bottom: 14px;">
+        <input id="shareLinkField" type="text" readonly />
+        <button id="copyShareLinkBtn" class="btn btn-primary btn-sm" type="button">نسخ</button>
+      </div>
+      <div style="padding: 12px; background: #090e1c; border-radius: 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;">
+        <span>رصيد الألعاب المجانية:</span>
+        <strong id="modalFreeGamesText" style="color: var(--neon-3); font-size: 1.05rem;">0 لعبة مجانية</strong>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button id="modalIncrementShareBtn" class="btn btn-neon" style="flex: 1; justify-content: center;" type="button">
+          🚀 تأكيد مشاركة (+1 لعبة مجانية)
+        </button>
+        <button id="modalClaimFreeBtn" class="btn btn-whatsapp" style="flex: 1; justify-content: center;" type="button">
+          💬 إرسال واتساب
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const isAdminUrlMode = new URLSearchParams(window.location.search).get("admin") === "1";
+    if (isAdminUrlMode) document.body.classList.add("admin-mode");
+
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureCtx() {
+        if (!ctx && (window.AudioContext || window.webkitAudioContext)) {
+          ctx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+      }
+
+      function playTone(freq = 520, duration = 0.045, type = "sine", gainVal = 0.04) {
+        if (!enabled) return;
+        ensureCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(gainVal, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      }
+
+      return {
+        click: () => playTone(640, 0.04, "triangle", 0.045),
+        success: () => {
+          playTone(580, 0.055, "sine", 0.055);
+          setTimeout(() => playTone(820, 0.07, "sine", 0.055), 55);
+        },
+        toggle: () => {
+          enabled = !enabled;
+          return enabled;
+        }
+      };
+    })();
+
+    const SmartSizeAI = (() => {
+      const knownSizes = {
+        "spider-man 2": 88,
+        "god of war ragnarok": 91,
+        "god of war ragnarök": 91,
+        "god of war iii": 42,
+        "gta v": 96,
+        "grand theft auto v": 96,
+        "gta san andreas": 4.5,
+        "red dead redemption 2": 105,
+        "ghost of tsushima": 50,
+        "fc 25": 62,
+        "elden ring": 58,
+        "the last of us": 34
+      };
+      const platformBase = { PS5: 68, PS4: 48, PS3: 18, PS2: 3.8 };
+
+      function estimateGB(title = "", platform = "PS5") {
+        const clean = title.trim().toLowerCase();
+        if (clean && knownSizes[clean]) return knownSizes[clean];
+        for (const [k, v] of Object.entries(knownSizes)) {
+          if (clean.includes(k)) return v;
+        }
+        let base = platformBase[platform] || 45;
+        if (clean.includes("warzone") || clean.includes("call of duty") || clean.includes("red dead")) base += 30;
+        else if (clean.includes("fifa") || clean.includes("fc ") || clean.includes("pes")) base += 10;
+
+        let hash = 0;
+        for (let i = 0; i < clean.length; i++) hash = (hash * 31 + clean.charCodeAt(i)) % 19;
+        const delta = platform === "PS2" ? ((hash % 9) - 4) * 0.2 : ((hash % 15) - 7) * 2;
+        return Math.max(1.0, Number((base + delta).toFixed(1)));
+      }
+
+      return { estimateGB };
+    })();
+
+    function cleanDisplayTitle(rawTitle = "") {
+      return rawTitle
+        .replace(/\.(jpg|jpeg|png|webp|gif|bmp)$/i, "")
+        .replace(/\[[^\]]*\]/g, "")
+        .replace(/\([^)]*\)/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    const STORAGE_KEY = "ps_neon_arcade_state_v8";
+    const PLATFORMS = ["PS5", "PS4", "PS3", "PS2"];
+    const defaultColors = {
+      preset: "cyber",
+      neon1: "#00f0ff",
+      neon2: "#ff007a",
+      neon3: "#00ff88",
+      bgDark: "#070912",
+      bgCard: "#0e1324"
+    };
+
+    const neonPresets = {
+      cyber: { neon1: "#00f0ff", neon2: "#ff007a", neon3: "#00ff88", bgDark: "#070912", bgCard: "#0e1324" },
+      matrix: { neon1: "#00ff88", neon2: "#a855f7", neon3: "#38bdf8", bgDark: "#050d0a", bgCard: "#0b1b15" },
+      crimson: { neon1: "#ff2a5f", neon2: "#00b4ff", neon3: "#facc15", bgDark: "#12070c", bgCard: "#210d17" },
+      gold: { neon1: "#fbbf24", neon2: "#06b6d4", neon3: "#f43f5e", bgDark: "#0f0c06", bgCard: "#1d170c" }
+    };
+
+    function createPlaceholderCover(title, platform) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="320" viewBox="0 0 400 320"><rect width="400" height="320" fill="#0d152c"/><rect x="10" y="10" width="380" height="300" rx="14" fill="none" stroke="#00f0ff" stroke-width="3"/><text x="200" y="88" text-anchor="middle" fill="#00f0ff" font-family="sans-serif" font-size="30" font-weight="bold">${platform}</text><text x="200" y="175" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="22" font-weight="bold">${title.slice(0, 24)}</text></svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    const defaultState = {
+      pin: "1234",
+      shop: {
+        name: "مركز ألعاب PlayStation",
+        phone: "9647800000000",
+        governorate: "النجف",
+        address: "حي السلام - أربع شوارع",
+        defaultPrice: 3000
+      },
+      colors: { ...defaultColors },
+      cloud: {
+        binId: "",
+        apiKey: ""
+      },
+      consoleStorageGB: 825,
+      freeGamesEarned: 0,
+      cartIds: [],
+      games: [
+        { id: "g1", platform: "PS5", title: "Marvel's Spider-Man 2", sizeGB: 88, price: 4000, image: createPlaceholderCover("Spider-Man 2", "PS5") },
+        { id: "g2", platform: "PS5", title: "God of War Ragnarök", sizeGB: 91, price: 4000, image: createPlaceholderCover("God of War Ragnarok", "PS5") },
+        { id: "g4", platform: "PS4", title: "Grand Theft Auto V", sizeGB: 96, price: 3000, image: createPlaceholderCover("GTA V", "PS4") },
+        { id: "g5", platform: "PS4", title: "Red Dead Redemption 2", sizeGB: 105, price: 3500, image: createPlaceholderCover("RDR 2", "PS4") },
+        { id: "g7", platform: "PS3", title: "God of War III", sizeGB: 42, price: 2000, image: createPlaceholderCover("God of War III", "PS3") },
+        { id: "g9", platform: "PS2", title: "GTA San Andreas", sizeGB: 4.5, price: 1500, image: createPlaceholderCover("GTA San Andreas", "PS2") }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          pin: parsed.pin ? String(parsed.pin) : defaultState.pin,
+          shop: { ...defaultState.shop, ...(parsed.shop || {}) },
+          colors: { ...defaultColors, ...(parsed.colors || {}) },
+          cloud: { ...defaultState.cloud, ...(parsed.cloud || {}) },
+          games: Array.isArray(parsed.games) && parsed.games.length ? parsed.games : structuredClone(defaultState.games),
+          cartIds: Array.isArray(parsed.cartIds) ? parsed.cartIds : []
+        };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    let state = loadState();
+    let gameByIdMap = new Map(state.games.map(g => [g.id, g]));
+    let selectedSet = new Set(state.cartIds);
+    let activePlatform = "PS5";
+    let searchQuery = "";
+    let isSettingsUnlocked = false;
+    let userEditedSingleSize = false;
+    let saveTimer = null;
+    const dirtyPlatforms = new Set(PLATFORMS);
+
+    function rebuildGameIndex() {
+      gameByIdMap = new Map(state.games.map(g => [g.id, g]));
+      state.cartIds = state.cartIds.filter(id => gameByIdMap.has(id));
+      selectedSet = new Set(state.cartIds);
+    }
+
+    function markPlatformsDirty(platforms = PLATFORMS) {
+      platforms.forEach(p => dirtyPlatforms.add(p));
+    }
+
+    function scheduleSaveState() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          showToast("تنبيه: مساحة التخزين المحلية ممتلئة");
+        }
+      }, 150);
+    }
+
+    function applyColorsToDom() {
+      const root = document.documentElement;
+      root.style.setProperty("--neon-1", state.colors.neon1);
+      root.style.setProperty("--neon-2", state.colors.neon2);
+      root.style.setProperty("--neon-3", state.colors.neon3);
+      root.style.setProperty("--bg-dark", state.colors.bgDark);
+      root.style.setProperty("--bg-card", state.colors.bgCard);
+
+      document.getElementById("neonPresetSelect").value = state.colors.preset || "custom";
+      document.getElementById("colorNeon1").value = state.colors.neon1;
+      document.getElementById("colorNeon2").value = state.colors.neon2;
+      document.getElementById("colorNeon3").value = state.colors.neon3;
+      document.getElementById("colorBgDark").value = state.colors.bgDark;
+      document.getElementById("colorBgCard").value = state.colors.bgCard;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function generateSerialNumber() {
+      return `SN-${Math.floor(100000 + Math.random() * 900000)}`;
+    }
+
+    function getCartGames() {
+      const list = [];
+      for (const id of selectedSet) {
+        const g = gameByIdMap.get(id);
+        if (g) list.push(g);
+      }
+      return list;
+    }
+
+    function formatIQD(num) {
+      return Number(num || 0).toLocaleString("en-US") + " د.ع";
+    }
+
+    function updateDrawerLockUI() {
+      const menuList = document.getElementById("menuLinesList");
+      const badge = document.getElementById("pinStatusBadge");
+      const lockBtn = document.getElementById("drawerLockBtn");
+      const unlockBtn = document.getElementById("drawerUnlockBtn");
+
+      if (isSettingsUnlocked) {
+        menuList.style.opacity = "1";
+        menuList.style.pointerEvents = "auto";
+        badge.textContent = "مفتوحة";
+        lockBtn.style.display = "inline-flex";
+        unlockBtn.style.display = "none";
+      } else {
+        menuList.style.opacity = "0.55";
+        menuList.style.pointerEvents = "none";
+        badge.textContent = "مقفلة";
+        lockBtn.style.display = "none";
+        unlockBtn.style.display = "inline-flex";
+      }
+    }
+
+    function renderHeaderAndSettingsInputs() {
+      document.getElementById("displayShopName").textContent = state.shop.name;
+      document.getElementById("displayGov").textContent = state.shop.governorate;
+      document.getElementById("displayAddr").textContent = state.shop.address;
+      document.getElementById("displayPhone").textContent = state.shop.phone;
+
+      document.getElementById("setShopName").value = state.shop.name;
+      document.getElementById("setPhone").value = state.shop.phone;
+      document.getElementById("setGov").value = state.shop.governorate;
+      document.getElementById("setAddr").value = state.shop.address;
+      document.getElementById("setDefaultPrice").value = state.shop.defaultPrice;
+      document.getElementById("singleGamePrice").value = state.shop.defaultPrice;
+
+      document.getElementById("cloudBinId").value = state.cloud.binId || "";
+      document.getElementById("cloudApiKey").value = state.cloud.apiKey || "";
+
+      document.getElementById("consoleStorageInput").value = state.consoleStorageGB;
+      document.getElementById("modalStorageInput").value = state.consoleStorageGB;
+      document.getElementById("shareLinkField").value = window.location.href;
+    }
+
+    function renderStorageAndCart() {
+      let usedGB = 0;
+      let totalPrice = 0;
+      let count = 0;
+
+      for (const id of selectedSet) {
+        const g = gameByIdMap.get(id);
+        if (g) {
+          usedGB += Number(g.sizeGB || 0);
+          totalPrice += Number(g.price || 0);
+          count++;
+        }
+      }
+
+      const capacityGB = Math.max(1, Number(state.consoleStorageGB || 825));
+      const freeGB = capacityGB - usedGB;
+      const pct = Math.min(100, (usedGB / capacityGB) * 100);
+
+      document.getElementById("storageBadge").textContent = `${usedGB.toFixed(1)} / ${capacityGB} GB`;
+      document.getElementById("usedStorageText").textContent = `${usedGB.toFixed(1)} GB`;
+      document.getElementById("freeStorageText").textContent = `${freeGB.toFixed(1)} GB`;
+
+      const barFill = document.getElementById("storageBarFill");
+      barFill.style.width = `${pct}%`;
+      barFill.classList.toggle("over", usedGB > capacityGB);
+
+      document.getElementById("cartCountText").textContent = count;
+      document.getElementById("cartSizeText").textContent = `${usedGB.toFixed(1)} GB`;
+      document.getElementById("cartPriceText").textContent = formatIQD(totalPrice);
+
+      document.getElementById("freeGamesCountBadge").textContent = `ألعاب مجانية: ${state.freeGamesEarned}`;
+      document.getElementById("modalFreeGamesText").textContent = `${state.freeGamesEarned} لعبة مجانية`;
+      document.getElementById("modalTotalSize").textContent = `${usedGB.toFixed(1)} GB`;
+      document.getElementById("modalTotalPrice").textContent = formatIQD(totalPrice);
+    }
+
+    function renderCartModalList() {
+      const cartGames = getCartGames();
+      const container = document.getElementById("cartItemsContainer");
+      if (!cartGames.length) {
+        container.innerHTML = `<div style="color: var(--text-muted); padding: 10px;">السلة فارغة حالياً.</div>`;
+        return;
+      }
+      container.innerHTML = cartGames.map(g => `
+        <div class="cart-item-row">
+          <div>
+            <strong>${g.title}</strong> <span style="color: var(--neon-1); font-size: 0.82rem;">[${g.platform}]</span>
+            <div style="font-size: 0.82rem; color: var(--text-muted);">الحجم: ${g.sizeGB} GB | السعر: ${formatIQD(g.price)}</div>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="removeFromCart('${g.id}')" type="button">حذف</button>
+        </div>
+      `).join("");
+    }
+
+    function syncCardButtonVisual(gameId) {
+      const btn = document.querySelector(`.add-game-btn[data-game-id="${gameId}"]`);
+      if (!btn) return;
+      const isSelected = selectedSet.has(gameId);
+      btn.classList.toggle("selected", isSelected);
+      btn.classList.toggle("btn-primary", !isSelected);
+      btn.textContent = isSelected ? "✔ مضافة إلى السلة" : "➕ إضافة إلى السلة";
+    }
+
+    function buildPlatformGridIfNeeded(platform) {
+      const grid = document.getElementById(`grid-${platform}`);
+      if (!grid || !dirtyPlatforms.has(platform)) return;
+
+      const items = state.games.filter(g => g.platform === platform);
+      if (!items.length) {
+        grid.innerHTML = `<div class="panel-box" style="grid-column: 1 / -1; text-align: center;">لا توجد ألعاب في قسم ${platform} حالياً.</div>`;
+        dirtyPlatforms.delete(platform);
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      items.forEach(game => {
+        const isSelected = selectedSet.has(game.id);
+        const article = document.createElement("article");
+        article.className = "game-card";
+        article.dataset.title = game.title.toLowerCase();
+        article.innerHTML = `
+          <div class="game-cover-wrap">
+            <img src="${game.image || createPlaceholderCover(game.title, game.platform)}" alt="${game.title}" loading="lazy" decoding="async" />
+            <span class="platform-tag">${game.platform}</span>
+          </div>
+          <div class="game-body">
+            <div class="game-title">${game.title}</div>
+            <div class="game-meta">
+              <span class="game-size">💾 ${game.sizeGB} GB</span>
+              <span class="game-price">${formatIQD(game.price)}</span>
+            </div>
+            <button
+              class="btn add-game-btn ${isSelected ? "selected" : "btn-primary"}"
+              data-game-id="${game.id}"
+              onclick="toggleGameInCart('${game.id}')"
+              type="button"
+            >
+              ${isSelected ? "✔ مضافة إلى السلة" : "➕ إضافة إلى السلة"}
+            </button>
+          </div>
+        `;
+        frag.appendChild(article);
+      });
+
+      grid.innerHTML = "";
+      grid.appendChild(frag);
+      dirtyPlatforms.delete(platform);
+    }
+
+    function applySearchFilterOnActiveGrid() {
+      const grid = document.getElementById(`grid-${activePlatform}`);
+      if (!grid) return;
+      const q = searchQuery.trim().toLowerCase();
+      let visibleCount = 0;
+
+      const cards = grid.querySelectorAll(".game-card");
+      cards.forEach(card => {
+        const match = !q || (card.dataset.title || "").includes(q);
+        card.style.display = match ? "" : "none";
+        if (match) visibleCount++;
+      });
+
+      document.getElementById("activePlatformLabel").textContent = activePlatform;
+      document.getElementById("gamesCountLabel").textContent = cards.length ? visibleCount : 0;
+    }
+
+    function switchActivePlatform(platform) {
+      activePlatform = platform;
+      document.querySelectorAll(".platform-tab").forEach(t => {
+        t.classList.toggle("active", t.dataset.platform === platform);
+      });
+      PLATFORMS.forEach(p => {
+        const g = document.getElementById(`grid-${p}`);
+        if (g) g.classList.toggle("active-grid", p === platform);
+      });
+      buildPlatformGridIfNeeded(platform);
+      applySearchFilterOnActiveGrid();
+      document.getElementById("customerConsoleType").value = platform;
+    }
+
+    function renderManageGamesList() {
+      const platFilter = document.getElementById("manageFilterPlatform").value;
+      const query = document.getElementById("manageSearchInput").value.trim().toLowerCase();
+      const listEl = document.getElementById("manageGamesList");
+      const badgeEl = document.getElementById("manageGamesCountBadge");
+
+      const matches = state.games.filter(g => {
+        const platOk = platFilter === "ALL" || g.platform === platFilter;
+        const nameOk = !query || g.title.toLowerCase().includes(query);
+        return platOk && nameOk;
+      });
+
+      badgeEl.textContent = `${matches.length} لعبة`;
+
+      if (!matches.length) {
+        listEl.innerHTML = `<div style="color: var(--text-muted); padding: 10px; font-size: 0.86rem;">لا توجد ألعاب مطابقة للحذف.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = matches.map(g => `
+        <div class="manage-game-row">
+          <div class="manage-game-info">
+            <div class="manage-game-name">${g.title}</div>
+            <div class="manage-game-sub">${g.platform} | 💾 ${g.sizeGB} GB | 💰 ${formatIQD(g.price)}</div>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="deleteCatalogGame('${g.id}')" type="button">🗑️ حذف</button>
+        </div>
+      `).join("");
+    }
+
+    window.deleteCatalogGame = function(gameId) {
+      const target = gameByIdMap.get(gameId);
+      if (!target) return;
+      SoundFX.click();
+
+      const plat = target.platform;
+      state.games = state.games.filter(g => g.id !== gameId);
+      selectedSet.delete(gameId);
+      state.cartIds = Array.from(selectedSet);
+      rebuildGameIndex();
+      markPlatformsDirty([plat]);
+      scheduleSaveState();
+
+      renderManageGamesList();
+      renderStorageAndCart();
+      renderCartModalList();
+      if (activePlatform === plat) {
+        buildPlatformGridIfNeeded(plat);
+        applySearchFilterOnActiveGrid();
+      }
+      showToast(`تم حذف "${target.title}"`);
+    };
+
+    window.toggleGameInCart = function(gameId) {
+      SoundFX.click();
+      if (selectedSet.has(gameId)) {
+        selectedSet.delete(gameId);
+      } else {
+        selectedSet.add(gameId);
+      }
+      state.cartIds = Array.from(selectedSet);
+      syncCardButtonVisual(gameId);
+      renderStorageAndCart();
+      scheduleSaveState();
+    };
+
+    window.removeFromCart = function(gameId) {
+      SoundFX.click();
+      selectedSet.delete(gameId);
+      state.cartIds = Array.from(selectedSet);
+      syncCardButtonVisual(gameId);
+      renderStorageAndCart();
+      renderCartModalList();
+      scheduleSaveState();
+    };
+
+    // Cloud Sync (JSONBin.io)
+    async function pullFromCloud(silent = false) {
+      const binId = (state.cloud.binId || "").trim();
+      if (!binId) return;
+      try {
+        const headers = {};
+        if (state.cloud.apiKey) headers["X-Master-Key"] = state.cloud.apiKey.trim();
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${binId}/latest`, { headers });
+        if (!res.ok) throw new Error("fetch failed");
+        const json = await res.json();
+        const remote = json.record || {};
+        if (Array.isArray(remote.games) && remote.games.length) {
+          state.games = remote.games;
+        }
+        if (remote.shop) state.shop = { ...state.shop, ...remote.shop };
+        if (remote.colors) state.colors = { ...state.colors, ...remote.colors };
+        rebuildGameIndex();
+        markPlatformsDirty(PLATFORMS);
+        scheduleSaveState();
+        applyColorsToDom();
+        renderHeaderAndSettingsInputs();
+        renderStorageAndCart();
+        buildPlatformGridIfNeeded(activePlatform);
+        applySearchFilterOnActiveGrid();
+        if (!silent) showToast("تم سحب أحدث البيانات من السحابة");
+      } catch {
+        if (!silent) showToast("تعذر السحب من السحابة — تحقق من Bin ID");
+      }
+    }
+
+    async function pushToCloud() {
+      const binId = (state.cloud.binId || "").trim();
+      const apiKey = (state.cloud.apiKey || "").trim();
+      if (!binId || !apiKey) {
+        showToast("أدخل Bin ID و X-Master-Key أولاً");
+        return;
+      }
+      try {
+        const payload = {
+          shop: state.shop,
+          colors: state.colors,
+          games: state.games
+        };
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${binId}`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Master-Key": apiKey
+          },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("put failed");
+        SoundFX.success();
+        showToast("تم نشر التحديث للزبائن مباشرة");
+      } catch {
+        showToast("فشل النشر السحابي — تأكد من المفتاح والـ Bin ID");
+      }
+    }
+
+    function openWhatsappWithMessage(text) {
+      const cleanPhone = (state.shop.phone || "").replace(/[^\d]/g, "");
+      if (!cleanPhone) {
+        showToast("يرجى ضبط رقم الواتساب أولاً");
+        return;
+      }
+      window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    }
+
+    function sendOrderToWhatsapp() {
+      const cartGames = getCartGames();
+      if (!cartGames.length) {
+        showToast("اختر لعبة واحدة على الأقل");
+        return;
+      }
+      SoundFX.success();
+      const consoleType = document.getElementById("customerConsoleType").value || activePlatform;
+      const storageVal = document.getElementById("modalStorageInput").value || state.consoleStorageGB;
+      const serialNumber = document.getElementById("customerSerialInput").value.trim() || generateSerialNumber();
+      const customerName = document.getElementById("customerNameInput").value.trim();
+      const totalGB = cartGames.reduce((s, g) => s + Number(g.sizeGB || 0), 0);
+      const totalPrice = cartGames.reduce((s, g) => s + Number(g.price || 0), 0);
+      const gamesLines = cartGames.map((g, i) => `${i + 1}. ${g.title} [${g.platform}] — ${g.sizeGB} GB — ${formatIQD(g.price)}`).join("\n");
+
+      openWhatsappWithMessage([
+        `🎮 *طلب ألعاب جديد — ${state.shop.name}*`,
+        `🔢 *الرقم التسلسلي للجهاز:* ${serialNumber}`,
+        customerName ? `👤 *الزبون:* ${customerName}` : "",
+        `🕹️ *نوع الجهاز:* ${consoleType}`,
+        `💾 *ذاكرة الجهاز:* ${storageVal} GB`,
+        `📦 *المساحة المطلوبة:* ${totalGB.toFixed(1)} GB`,
+        `💰 *الإجمالي:* ${formatIQD(totalPrice)}`,
+        `📍 *المحافظة / العنوان:* ${state.shop.governorate} - ${state.shop.address}`,
+        `\n📋 *الألعاب:*\n${gamesLines}`
+      ].filter(Boolean).join("\n"));
+    }
+
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    function openDrawer() {
+      if (!isAdminUrlMode) return;
+      SoundFX.click();
+      updateDrawerLockUI();
+      drawerBackdrop.classList.add("open");
+    }
+    function closeDrawer() {
+      SoundFX.click();
+      drawerBackdrop.classList.remove("open");
+    }
+
+    function openModal(id) {
+      SoundFX.click();
+      if (id === "cartModal") renderCartModalList();
+      if (id === "singleGamePageModal") renderManageGamesList();
+      document.getElementById(id).classList.add("open");
+    }
+    function closeModal(id) {
+      SoundFX.click();
+      document.getElementById(id).classList.remove("open");
+    }
+
+    document.getElementById("hamburgerBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", (e) => {
+      if (e.target === drawerBackdrop) closeDrawer();
+    });
+
+    document.querySelectorAll("[data-open-setting]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!isSettingsUnlocked) return;
+        const targetId = btn.dataset.openSetting;
+        closeDrawer();
+        openModal(targetId);
+      });
+    });
+
+    document.getElementById("drawerUnlockBtn").addEventListener("click", () => {
+      const entered = document.getElementById("drawerPinInput").value.trim();
+      if (entered === String(state.pin)) {
+        SoundFX.success();
+        isSettingsUnlocked = true;
+        document.getElementById("drawerPinInput").value = "";
+        updateDrawerLockUI();
+        showToast("تم فتح لوحة الإدارة");
+      } else {
+        SoundFX.click();
+        showToast("الرمز غير صحيح");
+      }
+    });
+
+    document.getElementById("drawerLockBtn").addEventListener("click", () => {
+      SoundFX.click();
+      isSettingsUnlocked = false;
+      updateDrawerLockUI();
+      showToast("تم قفل لوحة الإدارة");
+    });
+
+    document.querySelectorAll("[data-close-modal]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) closeModal(backdrop.id);
+      });
+    });
+
+    document.querySelectorAll(".platform-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        SoundFX.click();
+        requestAnimationFrame(() => switchActivePlatform(tab.dataset.platform));
+      });
+    });
+
+    document.getElementById("searchGameInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      buildPlatformGridIfNeeded(activePlatform);
+      applySearchFilterOnActiveGrid();
+    });
+
+    function syncStorageCapacity(val) {
+      const num = Math.max(16, Number(val || 825));
+      state.consoleStorageGB = num;
+      document.getElementById("consoleStorageInput").value = num;
+      document.getElementById("modalStorageInput").value = num;
+      scheduleSaveState();
+      renderStorageAndCart();
+    }
+
+    document.getElementById("consoleStorageInput").addEventListener("input", (e) => syncStorageCapacity(e.target.value));
+    document.getElementById("modalStorageInput").addEventListener("input", (e) => syncStorageCapacity(e.target.value));
+    document.getElementById("presetStorageSelect").addEventListener("change", (e) => {
+      SoundFX.click();
+      if (e.target.value) syncStorageCapacity(e.target.value);
+    });
+
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
+      SoundFX.click();
+      const prevIds = Array.from(selectedSet);
+      selectedSet.clear();
+      state.cartIds = [];
+      prevIds.forEach(syncCardButtonVisual);
+      scheduleSaveState();
+      renderStorageAndCart();
+      showToast("تم تفريغ السلة");
+    });
+
+    document.getElementById("soundToggleBtn").addEventListener("click", (e) => {
+      const on = SoundFX.toggle();
+      e.target.textContent = on ? "🔊 الصوت: مفعّل" : "🔇 الصوت: مكتوم";
+      if (on) SoundFX.success();
+    });
+
+    document.getElementById("saveShopSettingsBtn").addEventListener("click", () => {
+      state.shop.name = document.getElementById("setShopName").value.trim() || state.shop.name;
+      state.shop.phone = document.getElementById("setPhone").value.trim() || state.shop.phone;
+      state.shop.governorate = document.getElementById("setGov").value.trim() || state.shop.governorate;
+      state.shop.address = document.getElementById("setAddr").value.trim() || state.shop.address;
+      state.shop.defaultPrice = Math.max(0, Number(document.getElementById("setDefaultPrice").value || 0));
+
+      const newPin = document.getElementById("setNewPin").value.trim();
+      if (newPin) {
+        state.pin = newPin;
+        document.getElementById("setNewPin").value = "";
+        SoundFX.success();
+        showToast(`تم الحفظ وتغيير رمز القفل إلى (${newPin})`);
+      } else {
+        SoundFX.success();
+        showToast("تم حفظ إعدادات المتجر");
+      }
+
+      scheduleSaveState();
+      renderHeaderAndSettingsInputs();
+      renderStorageAndCart();
+    });
+
+    document.getElementById("neonPresetSelect").addEventListener("change", (e) => {
+      SoundFX.click();
+      const preset = neonPresets[e.target.value];
+      if (!preset) return;
+      document.getElementById("colorNeon1").value = preset.neon1;
+      document.getElementById("colorNeon2").value = preset.neon2;
+      document.getElementById("colorNeon3").value = preset.neon3;
+      document.getElementById("colorBgDark").value = preset.bgDark;
+      document.getElementById("colorBgCard").value = preset.bgCard;
+    });
+
+    document.getElementById("saveColorsBtn").addEventListener("click", () => {
+      SoundFX.success();
+      state.colors = {
+        preset: document.getElementById("neonPresetSelect").value,
+        neon1: document.getElementById("colorNeon1").value,
+        neon2: document.getElementById("colorNeon2").value,
+        neon3: document.getElementById("colorNeon3").value,
+        bgDark: document.getElementById("colorBgDark").value,
+        bgCard: document.getElementById("colorBgCard").value
+      };
+      scheduleSaveState();
+      applyColorsToDom();
+      showToast("تم تحديث الألوان");
+    });
+
+    document.getElementById("resetColorsBtn").addEventListener("click", () => {
+      SoundFX.click();
+      state.colors = { ...defaultColors };
+      scheduleSaveState();
+      applyColorsToDom();
+      showToast("تمت استعادة الألوان الافتراضية");
+    });
+
+    function updateSingleGameSmartSize(force = false) {
+      const title = document.getElementById("singleGameTitle").value;
+      const platform = document.getElementById("singleGamePlatform").value;
+      if (!title.trim() && !force) return;
+      if (!userEditedSingleSize || force) {
+        document.getElementById("singleGameSize").value = SmartSizeAI.estimateGB(title, platform);
+      }
+    }
+
+    document.getElementById("singleGameTitle").addEventListener("input", () => updateSingleGameSmartSize(false));
+    document.getElementById("singleGamePlatform").addEventListener("change", () => {
+      SoundFX.click();
+      updateSingleGameSmartSize(true);
+    });
+    document.getElementById("singleGameSize").addEventListener("input", () => {
+      userEditedSingleSize = true;
+    });
+
+    document.getElementById("manageFilterPlatform").addEventListener("change", renderManageGamesList);
+    document.getElementById("manageSearchInput").addEventListener("input", renderManageGamesList);
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("addSingleGameBtn").addEventListener("click", async () => {
+      const rawTitle = document.getElementById("singleGameTitle").value.trim();
+      if (!rawTitle) {
+        showToast("اكتب اسم اللعبة أولاً");
+        return;
+      }
+      const title = cleanDisplayTitle(rawTitle) || rawTitle;
+      const platform = document.getElementById("singleGamePlatform").value;
+      const sizeGB = Math.max(0.5, Number(document.getElementById("singleGameSize").value || SmartSizeAI.estimateGB(title, platform)));
+      const price = Math.max(0, Number(document.getElementById("singleGamePrice").value || state.shop.defaultPrice));
+      let image = document.getElementById("singleGameImgUrl").value.trim();
+      const fileInput = document.getElementById("singleGameImgFile");
+
+      if (fileInput.files && fileInput.files[0]) image = await readFileAsDataURL(fileInput.files[0]);
+      else if (!image) image = createPlaceholderCover(title, platform);
+
+      const newGame = {
+        id: "g_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        platform,
+        title,
+        sizeGB,
+        price,
+        image
+      };
+      state.games.unshift(newGame);
+      rebuildGameIndex();
+      markPlatformsDirty([platform]);
+      scheduleSaveState();
+
+      document.getElementById("singleGameTitle").value = "";
+      document.getElementById("singleGameImgUrl").value = "";
+      fileInput.value = "";
+      userEditedSingleSize = false;
+      SoundFX.success();
+      showToast(`تمت إضافة "${title}"`);
+
+      renderManageGamesList();
+      if (activePlatform === platform) {
+        buildPlatformGridIfNeeded(platform);
+        applySearchFilterOnActiveGrid();
+      }
+    });
+
+    document.getElementById("fillSample200Btn").addEventListener("click", () => {
+      SoundFX.click();
+      const plat = document.getElementById("bulkPlatform").value;
+      const lines = [];
+      for (let i = 1; i <= 200; i++) lines.push(`${plat} Game Title ${i}`);
+      document.getElementById("bulkGamesTextarea").value = lines.join("\n");
+      showToast("تم تجهيز 200 سطر للتجربة");
+    });
+
+    document.getElementById("addBulkGamesBtn").addEventListener("click", async () => {
+      const rawLines = document.getElementById("bulkGamesTextarea").value
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(Boolean);
+
+      if (!rawLines.length) {
+        showToast("أدخل أسماء الألعاب أولاً");
+        return;
+      }
+
+      const platform = document.getElementById("bulkPlatform").value;
+      const files = Array.from(document.getElementById("bulkImagesInput").files || []);
+      const uploadedImages = files.length ? await Promise.all(files.map(readFileAsDataURL)) : [];
+
+      const progressBox = document.getElementById("importProgressBox");
+      const progressFill = document.getElementById("importProgressFill");
+      const statusText = document.getElementById("importStatusText");
+      const percentText = document.getElementById("importPercentText");
+
+      progressBox.classList.add("active");
+      document.body.classList.add("importing");
+      progressFill.style.width = "0%";
+      percentText.textContent = "0%";
+      statusText.textContent = `جاري تجهيز ${rawLines.length} لعبة...`;
+
+      const total = rawLines.length;
+      const batchSize = 30;
+      const newGames = [];
+      const baseStamp = Date.now();
+
+      for (let start = 0; start < total; start += batchSize) {
+        const end = Math.min(total, start + batchSize);
+        for (let idx = start; idx < end; idx++) {
+          const parts = rawLines[idx].split("|").map(p => p.trim());
+          const title = cleanDisplayTitle(parts[0]) || `Game ${idx + 1}`;
+          const sizeGB = parts[1] ? Math.max(0.5, Number(parts[1]) || SmartSizeAI.estimateGB(title, platform)) : SmartSizeAI.estimateGB(title, platform);
+          const price = parts[2] !== undefined && parts[2] !== "" ? Math.max(0, Number(parts[2]) || 0) : state.shop.defaultPrice;
+          const image = parts[3] || uploadedImages[idx] || createPlaceholderCover(title, platform);
+
+          newGames.push({
+            id: `gb_${baseStamp}_${idx}`,
+            platform,
+            title,
+            sizeGB,
+            price,
+            image
+          });
+        }
+
+        const pct = Math.round((end / total) * 100);
+        progressFill.style.width = `${pct}%`;
+        percentText.textContent = `${pct}%`;
+        statusText.textContent = `تمت معالجة ${end} من ${total} لعبة...`;
+
+        await new Promise(resolve => setTimeout(resolve, 8));
+      }
+
+      state.games.unshift(...newGames);
+      rebuildGameIndex();
+      markPlatformsDirty([platform]);
+      scheduleSaveState();
+
+      document.body.classList.remove("importing");
+      document.getElementById("bulkGamesTextarea").value = "";
+      document.getElementById("bulkImagesInput").value = "";
+      SoundFX.success();
+      showToast(`تمت إضافة ${total} لعبة بنجاح`);
+      if (activePlatform === platform) {
+        buildPlatformGridIfNeeded(platform);
+        applySearchFilterOnActiveGrid();
+      }
+    });
+
+    // Cloud & Backup buttons
+    document.getElementById("saveCloudConfigBtn").addEventListener("click", () => {
+      SoundFX.success();
+      state.cloud.binId = document.getElementById("cloudBinId").value.trim();
+      state.cloud.apiKey = document.getElementById("cloudApiKey").value.trim();
+      scheduleSaveState();
+      showToast("تم حفظ إعدادات الربط السحابي");
+    });
+
+    document.getElementById("pushCloudBtn").addEventListener("click", pushToCloud);
+    document.getElementById("pullCloudBtn").addEventListener("click", () => pullFromCloud(false));
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      SoundFX.click();
+      const blob = new Blob([JSON.stringify({ shop: state.shop, colors: state.colors, games: state.games }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ps-catalog-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("تم تصدير النسخة الاحتياطية");
+    });
+
+    document.getElementById("importJsonFile").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        if (Array.isArray(data.games)) state.games = data.games;
+        if (data.shop) state.shop = { ...state.shop, ...data.shop };
+        if (data.colors) state.colors = { ...state.colors, ...data.colors };
+        rebuildGameIndex();
+        markPlatformsDirty(PLATFORMS);
+        scheduleSaveState();
+        applyColorsToDom();
+        renderHeaderAndSettingsInputs();
+        renderStorageAndCart();
+        buildPlatformGridIfNeeded(activePlatform);
+        applySearchFilterOnActiveGrid();
+        SoundFX.success();
+        showToast("تم استيراد النسخة الاحتياطية");
+      } catch {
+        showToast("ملف JSON غير صالح");
+      }
+      e.target.value = "";
+    });
+
+    document.getElementById("openCartModalBtn").addEventListener("click", () => {
+      document.getElementById("customerConsoleType").value = activePlatform;
+      openModal("cartModal");
+    });
+    document.getElementById("sendOrderWhatsappBtn").addEventListener("click", sendOrderToWhatsapp);
+    document.getElementById("directWhatsappOrderBtn").addEventListener("click", () => {
+      if (!selectedSet.size) {
+        showToast("اختر ألعاباً أولاً أو افتح السلة");
+        openModal("cartModal");
+        return;
+      }
+      sendOrderToWhatsapp();
+    });
+
+    document.getElementById("openRequestGameBtn").addEventListener("click", () => openModal("requestGameModal"));
+    document.getElementById("sendMissingGameBtn").addEventListener("click", () => {
+      const gameName = document.getElementById("missingGameName").value.trim();
+      if (!gameName) {
+        showToast("اكتب اسم اللعبة المطلوبة");
+        return;
+      }
+      SoundFX.success();
+      const plat = document.getElementById("missingGamePlatform").value;
+      const notes = document.getElementById("missingGameNotes").value.trim();
+      openWhatsappWithMessage([
+        `🔎 *طلب توفير لعبة — ${state.shop.name}*`,
+        `🎮 *اللعبة:* ${gameName}`,
+        `🕹️ *الجهاز:* ${plat}`,
+        notes ? `📝 *ملاحظات:* ${notes}` : ""
+      ].filter(Boolean).join("\n"));
+    });
+
+    function handleShareIncrement() {
+      SoundFX.success();
+      state.freeGamesEarned += 1;
+      scheduleSaveState();
+      renderStorageAndCart();
+      if (navigator.share) {
+        navigator.share({
+          title: state.shop.name,
+          text: `اختر ألعاب PlayStation الخاصة بك واحصل على ألعاب مجانية عبر ${state.shop.name}`,
+          url: window.location.href
+        }).catch(() => {});
+      }
+      showToast(`تمت إضافة لعبة مجانية! الرصيد: ${state.freeGamesEarned}`);
+    }
+
+    function claimFreeGamesWhatsapp() {
+      SoundFX.success();
+      openWhatsappWithMessage([
+        `🎁 *مطالبة ألعاب مجانية — ${state.shop.name}*`,
+        `🏆 *الألعاب المجانية المستحقة:* ${state.freeGamesEarned}`,
+        `🕹️ *الجهاز:* ${activePlatform}`,
+        `💾 *ذاكرة الجهاز:* ${state.consoleStorageGB} GB`
+      ].join("\n"));
+    }
+
+    document.getElementById("openShareBtn").addEventListener("click", () => openModal("shareModal"));
+    document.getElementById("quickShareBtn").addEventListener("click", handleShareIncrement);
+    document.getElementById("modalIncrementShareBtn").addEventListener("click", handleShareIncrement);
+    document.getElementById("claimFreeWhatsappBtn").addEventListener("click", claimFreeGamesWhatsapp);
+    document.getElementById("modalClaimFreeBtn").addEventListener("click", claimFreeGamesWhatsapp);
+
+    document.getElementById("copyShareLinkBtn").addEventListener("click", () => {
+      SoundFX.click();
+      navigator.clipboard?.writeText(window.location.href).catch(() => {});
+      showToast("تم نسخ الرابط");
+    });
+
+    // Boot
+    applyColorsToDom();
+    renderHeaderAndSettingsInputs();
+    updateDrawerLockUI();
+    renderStorageAndCart();
+    buildPlatformGridIfNeeded(activePlatform);
+    applySearchFilterOnActiveGrid();
+    if (state.cloud.binId) pullFromCloud(true);
+  </script>
+</body>
+</html>
