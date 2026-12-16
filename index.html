@@ -23,15 +23,24 @@
     @keyframes neonCycle {
       0% {
         border-color: var(--neon-1);
-        box-shadow: 0 0 8px color-mix(in srgb, var(--neon-1) 35%, transparent);
+        box-shadow: 0 0 8px color-mix(in srgb, var(--neon-1) 28%, transparent);
       }
       50% {
         border-color: var(--neon-2);
-        box-shadow: 0 0 8px color-mix(in srgb, var(--neon-2) 35%, transparent);
+        box-shadow: 0 0 8px color-mix(in srgb, var(--neon-2) 28%, transparent);
       }
       100% {
         border-color: var(--neon-3);
-        box-shadow: 0 0 8px color-mix(in srgb, var(--neon-3) 35%, transparent);
+        box-shadow: 0 0 8px color-mix(in srgb, var(--neon-3) 28%, transparent);
+      }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 12px color-mix(in srgb, var(--neon-2) 26%, transparent);
+      }
+      50% {
+        box-shadow: 0 0 18px color-mix(in srgb, var(--neon-1) 34%, transparent);
       }
     }
 
@@ -52,17 +61,15 @@
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 145px;
+      padding-bottom: 120px;
     }
 
     header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
+      position: relative;
+      z-index: 30;
       background: rgba(9, 13, 26, 0.96);
-      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-soft);
-      padding: 12px 16px;
+      padding: 10px 14px;
     }
 
     .header-top {
@@ -78,20 +85,20 @@
     .brand-area {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .hamburger-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
       background: var(--bg-panel);
       border: 1px solid var(--neon-1);
       display: none;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       cursor: pointer;
       flex-shrink: 0;
     }
@@ -101,19 +108,19 @@
     }
 
     .hamburger-btn span {
-      width: 22px;
-      height: 3px;
+      width: 20px;
+      height: 2.5px;
       border-radius: 3px;
       background: linear-gradient(90deg, var(--neon-1), var(--neon-2));
       display: block;
     }
 
     .shop-title h1 {
-      font-size: 1.18rem;
+      font-size: 1.12rem;
     }
 
     .shop-meta {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--text-muted);
       margin-top: 2px;
     }
@@ -121,15 +128,15 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
     .btn {
       border: none;
       border-radius: 10px;
-      padding: 9px 13px;
-      font-size: 0.86rem;
+      padding: 8px 12px;
+      font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       color: #fff;
@@ -175,100 +182,137 @@
     }
 
     .btn-sm {
-      padding: 6px 11px;
-      font-size: 0.8rem;
+      padding: 6px 10px;
+      font-size: 0.78rem;
     }
 
     .platform-nav {
       max-width: 1360px;
-      margin: 12px auto 0;
+      margin: 9px auto 0;
       display: grid;
-      grid-template-columns: repeat(4, minmax(110px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
     }
 
     .platform-tab {
       background: rgba(16, 23, 44, 0.92);
-      border: 2px solid rgba(255, 255, 255, 0.12);
-      border-radius: 14px;
-      padding: 11px 10px;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 6px 6px;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.12s;
+      transition: transform 0.12s, background 0.12s;
     }
 
     .platform-tab .code-name {
-      font-size: 1.35rem;
+      font-size: 0.96rem;
       font-weight: 900;
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
       display: block;
+      line-height: 1.2;
     }
 
     .platform-tab .sub-label {
-      font-size: 0.76rem;
+      font-size: 0.65rem;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 1px;
       display: block;
+      line-height: 1.15;
     }
 
     .platform-tab.active {
-      background: linear-gradient(145deg, color-mix(in srgb, var(--neon-1) 20%, transparent), color-mix(in srgb, var(--neon-2) 15%, transparent));
+      background: linear-gradient(145deg, color-mix(in srgb, var(--neon-1) 22%, transparent), color-mix(in srgb, var(--neon-2) 15%, transparent));
       animation: neonCycle 4.2s linear infinite;
       transform: translateY(-1px);
     }
 
     main {
       max-width: 1360px;
-      margin: 16px auto 0;
-      padding: 0 16px;
+      margin: 14px auto 0;
+      padding: 0 14px;
     }
 
     .promo-billboard {
       position: relative;
-      background: linear-gradient(135deg, rgba(18, 25, 46, 0.96), rgba(9, 13, 26, 0.98));
-      border: 2px solid var(--neon-2);
+      background:
+        radial-gradient(circle at top left, color-mix(in srgb, var(--neon-2) 26%, transparent), transparent 55%),
+        radial-gradient(circle at bottom right, color-mix(in srgb, var(--neon-1) 24%, transparent), transparent 55%),
+        linear-gradient(135deg, #161f3d 0%, #0a0f21 100%);
+      border: 2px solid var(--neon-1);
       border-radius: 18px;
-      padding: 18px 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 6px 24px color-mix(in srgb, var(--neon-2) 22%, transparent);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      animation: pulseGlow 3.2s ease-in-out infinite;
+      overflow: hidden;
+    }
+
+    .promo-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
     }
 
     .promo-billboard-badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       background: linear-gradient(90deg, var(--neon-2), var(--neon-1));
       color: #050914;
       font-weight: 900;
       font-size: 0.78rem;
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 8px;
+    }
+
+    .promo-hot-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--neon-3);
+      background: color-mix(in srgb, var(--neon-3) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--neon-3) 40%, transparent);
+      padding: 3px 10px;
+      border-radius: 999px;
     }
 
     .promo-billboard-title {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 900;
-      line-height: 1.4;
+      line-height: 1.38;
       color: #ffffff;
       margin-bottom: 6px;
     }
 
     .promo-billboard-desc {
-      font-size: 0.94rem;
-      color: #dbeafe;
+      font-size: 0.92rem;
+      color: #e2e8f0;
       line-height: 1.65;
       white-space: pre-line;
+      margin-bottom: 12px;
+    }
+
+    .promo-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .panel-box {
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
+      border-radius: 15px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
     }
 
     .panel-title {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 800;
       margin-bottom: 8px;
       display: flex;
@@ -283,8 +327,8 @@
       color: var(--text-main);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.92rem;
+      padding: 9px 12px;
+      font-size: 0.9rem;
       outline: none;
       width: 100%;
     }
@@ -310,7 +354,7 @@
 
     .storage-bar-wrap {
       width: 100%;
-      height: 12px;
+      height: 9px;
       background: #070a14;
       border-radius: 999px;
       overflow: hidden;
@@ -330,19 +374,19 @@
 
     .reward-badge {
       display: inline-block;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: color-mix(in srgb, var(--neon-3) 15%, transparent);
       border: 1px solid color-mix(in srgb, var(--neon-3) 45%, transparent);
       color: var(--neon-3);
       font-weight: 800;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
     }
 
     .toolbar {
       display: flex;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
@@ -350,13 +394,13 @@
 
     .search-wrap {
       flex: 1;
-      min-width: 200px;
+      min-width: 190px;
     }
 
     .platform-grid-container {
       display: none;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 16px;
       contain: layout style;
     }
 
@@ -379,18 +423,20 @@
     .game-cover-wrap {
       position: relative;
       width: 100%;
-      height: 220px;
+      height: 185px;
       background: #060913;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      padding: 6px;
     }
 
     .game-cover-wrap img {
       width: 100%;
       height: 100%;
       object-fit: contain;
+      border-radius: 10px;
       display: block;
     }
 
@@ -401,15 +447,15 @@
       background: rgba(7, 9, 18, 0.92);
       border: 1px solid var(--neon-1);
       color: var(--neon-1);
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 8px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 800;
       z-index: 2;
     }
 
     .game-body {
-      padding: 13px;
+      padding: 13px 14px;
       display: flex;
       flex-direction: column;
       gap: 9px;
@@ -417,9 +463,9 @@
     }
 
     .game-title {
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 800;
-      line-height: 1.35;
+      line-height: 1.38;
       word-break: break-word;
     }
 
@@ -427,9 +473,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
     }
 
@@ -447,6 +493,8 @@
       width: 100%;
       justify-content: center;
       margin-top: auto;
+      padding: 9px 12px;
+      font-size: 0.88rem;
     }
 
     .add-game-btn.selected {
@@ -461,11 +509,17 @@
       left: 0;
       right: 0;
       z-index: 45;
-      background: rgba(9, 14, 28, 0.97);
-      backdrop-filter: blur(10px);
+      background: rgba(9, 14, 28, 0.98);
       border-top: 2px solid var(--neon-1);
-      padding: 8px 14px 10px;
-      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.5);
+      padding: 7px 12px 9px;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.55);
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    .bottom-dock.hidden-dock {
+      transform: translateY(100%);
+      opacity: 0;
+      pointer-events: none;
     }
 
     .bottom-dock-inner {
@@ -473,56 +527,55 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     .dock-storage-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
     .dock-storage-input-group {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
     .dock-storage-input-group input,
     .dock-storage-input-group select {
       width: auto;
-      padding: 5px 8px;
-      font-size: 0.8rem;
+      padding: 4px 7px;
+      font-size: 0.76rem;
     }
 
     .dock-bar-progress {
       flex: 1;
-      min-width: 120px;
+      min-width: 90px;
     }
 
     .dock-main-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
     .cart-summary {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       flex-wrap: wrap;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
     }
 
     .drawer-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(3, 6, 14, 0.72);
-      backdrop-filter: blur(4px);
       z-index: 65;
       display: none;
     }
@@ -542,7 +595,7 @@
       border-left: 2px solid var(--neon-1);
       z-index: 70;
       transform: translateX(100%);
-      transition: transform 0.22s ease;
+      transition: transform 0.2s ease;
       display: flex;
       flex-direction: column;
       overflow-y: auto;
@@ -597,7 +650,7 @@
       justify-content: space-between;
       align-items: center;
       text-align: right;
-      transition: border-color 0.18s, transform 0.14s;
+      transition: border-color 0.16s, transform 0.12s;
     }
 
     .menu-line-btn:hover {
@@ -610,6 +663,16 @@
       flex-direction: column;
       gap: 12px;
       margin-bottom: 14px;
+    }
+
+    .bulk-images-box {
+      background: #080d1a;
+      border: 1px dashed color-mix(in srgb, var(--neon-1) 55%, transparent);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .console-prices-grid {
@@ -744,13 +807,12 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 6, 14, 0.84);
-      backdrop-filter: blur(5px);
+      background: rgba(3, 6, 14, 0.86);
       z-index: 80;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
 
     .modal-backdrop.open {
@@ -759,20 +821,20 @@
 
     .modal-card {
       width: 100%;
-      max-width: 610px;
+      max-width: 620px;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--bg-panel);
       border: 2px solid var(--neon-1);
       border-radius: 18px;
-      padding: 20px;
+      padding: 18px;
     }
 
     .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border-soft);
       position: sticky;
@@ -788,7 +850,7 @@
       background: #080d1a;
       border: 1px solid color-mix(in srgb, var(--neon-1) 45%, transparent);
       border-radius: 12px;
-      padding: 11px 14px;
+      padding: 10px 14px;
     }
 
     .cart-list {
@@ -796,6 +858,8 @@
       flex-direction: column;
       gap: 8px;
       margin-bottom: 14px;
+      max-height: 260px;
+      overflow-y: auto;
     }
 
     .cart-item-row {
@@ -803,28 +867,39 @@
       justify-content: space-between;
       align-items: center;
       background: #090e1c;
-      padding: 10px 14px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--border-soft);
       gap: 10px;
     }
 
+    .verify-note-box {
+      background: #090e1c;
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
     .toast {
       position: fixed;
-      top: 76px;
+      top: 18px;
       left: 50%;
       transform: translateX(-50%) translateY(-20px);
       background: #0d162c;
       border: 1px solid var(--neon-1);
       color: #fff;
-      padding: 9px 16px;
+      padding: 8px 15px;
       border-radius: 12px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 700;
       z-index: 110;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
       max-width: 92vw;
       text-align: center;
     }
@@ -836,61 +911,68 @@
 
     @media (max-width: 768px) {
       body {
-        padding-bottom: 138px;
+        padding-bottom: 112px;
       }
       header {
-        position: static;
-        padding: 10px 12px;
+        padding: 9px 10px;
+      }
+      main {
+        padding: 0 10px;
       }
       .shop-title h1 {
-        font-size: 1.05rem;
+        font-size: 1.02rem;
+      }
+      .platform-nav {
+        gap: 5px;
+        margin-top: 8px;
+      }
+      .platform-tab {
+        padding: 5px 4px;
+        border-radius: 8px;
+      }
+      .platform-tab .code-name {
+        font-size: 0.86rem;
+      }
+      .platform-tab .sub-label {
+        font-size: 0.58rem;
       }
       .promo-billboard {
         padding: 14px;
+        border-radius: 15px;
       }
       .promo-billboard-title {
         font-size: 1.08rem;
       }
       .promo-billboard-desc {
-        font-size: 0.86rem;
-      }
-      .platform-nav {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
-      }
-      .platform-tab {
-        padding: 9px 8px;
-      }
-      .platform-tab .code-name {
-        font-size: 1.15rem;
+        font-size: 0.88rem;
       }
       .platform-grid-container {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
+        grid-template-columns: 1fr;
+        gap: 12px;
       }
       .game-cover-wrap {
-        height: 155px;
+        height: 175px;
       }
       .game-body {
-        padding: 9px;
-        gap: 6px;
+        padding: 11px 12px;
+        gap: 7px;
       }
       .game-title {
-        font-size: 0.86rem;
+        font-size: 0.95rem;
       }
       .game-meta {
-        font-size: 0.76rem;
+        font-size: 0.84rem;
       }
       .add-game-btn {
-        padding: 7px 8px;
-        font-size: 0.76rem;
+        padding: 8px 10px;
+        font-size: 0.85rem;
       }
       .bottom-dock {
-        padding: 7px 10px 8px;
+        padding: 6px 9px 7px;
       }
       .dock-main-row .btn {
-        padding: 6px 9px;
-        font-size: 0.75rem;
+        padding: 5px 8px;
+        font-size: 0.74rem;
       }
     }
   </style>
@@ -925,40 +1007,47 @@
     <nav class="platform-nav" aria-label="أقسام الأجهزة">
       <button class="platform-tab active" data-platform="PS5" type="button">
         <span class="code-name">PS5</span>
-        <span class="sub-label">ألعاب PlayStation 5</span>
+        <span class="sub-label">PlayStation 5</span>
       </button>
       <button class="platform-tab" data-platform="PS4" type="button">
         <span class="code-name">PS4</span>
-        <span class="sub-label">ألعاب PlayStation 4</span>
+        <span class="sub-label">PlayStation 4</span>
       </button>
       <button class="platform-tab" data-platform="PS3" type="button">
         <span class="code-name">PS3</span>
-        <span class="sub-label">ألعاب PlayStation 3</span>
+        <span class="sub-label">PlayStation 3</span>
       </button>
       <button class="platform-tab" data-platform="PS2" type="button">
         <span class="code-name">PS2</span>
-        <span class="sub-label">ألعاب PlayStation 2</span>
+        <span class="sub-label">PlayStation 2</span>
       </button>
     </nav>
   </header>
 
   <main>
     <section id="promoBillboard" class="promo-billboard" aria-label="العروض اليومية">
-      <span class="promo-billboard-badge">🔥 عروض اليوم</span>
+      <div class="promo-top-bar">
+        <span class="promo-billboard-badge">⚡ عرض اليوم المميز</span>
+        <span class="promo-hot-tag">🔥 متوفر الآن للطلب السريع</span>
+      </div>
       <div id="promoTitleText" class="promo-billboard-title">عروض وتنزيل ألعاب PlayStation اليومية</div>
       <div id="promoDescText" class="promo-billboard-desc">باقات ألعاب متكاملة لـ PS5 و PS4 و PS3 و PS2 بأسعار مناسبة — اطلب الآن عبر الواتساب.</div>
+      <div class="promo-cta-row">
+        <span style="font-size: 0.8rem; color: var(--neon-1); font-weight: 700;">💡 اختر ألعابك من الأسفل ثم انتقل لصفحة الإرسال لواتساب</span>
+        <button id="promoWhatsappBtn" class="btn btn-whatsapp btn-sm" type="button">📲 استفد من العرض الآن</button>
+      </div>
     </section>
 
     <section class="panel-box">
       <div class="panel-title">
         <span>🎁 مشاركة الموقع وألعاب مجانية</span>
-        <span id="freeGamesCountBadge" class="reward-badge">ألعاب مجانية: 0</span>
+        <span id="freeGamesCountBadge" class="reward-badge">ألعاب مجانية مؤكدة: 0</span>
       </div>
-      <p style="font-size: 0.86rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px;">
-        شارك الموقع مع أصدقائك واحصل على <strong>لعبة مجانية</strong> مقابل كل صديق يشارك (5 أصدقاء = 5 ألعاب مجانية).
+      <p style="font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px;">
+        تُمنح اللعبة المجانية فقط بعد <strong>مشاركة فعلية للرابط</strong> وتأكيد الإرسال (كل مشاركة مؤكدة = +1 لعبة مجانية).
       </p>
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <button id="quickShareBtn" class="btn btn-primary btn-sm" type="button">📤 مشاركة الآن (+1 لعبة مجانية)</button>
+        <button id="quickShareBtn" class="btn btn-primary btn-sm" type="button">📤 مشاركة وتأكيد (+1 لعبة مجانية)</button>
         <button id="claimFreeWhatsappBtn" class="btn btn-whatsapp btn-sm" type="button">💬 إرسال الألعاب المجانية واتساب</button>
       </div>
     </section>
@@ -967,7 +1056,7 @@
       <div class="search-wrap">
         <input id="searchGameInput" type="text" placeholder="ابحث عن اسم لعبة ضمن القسم الحالي..." />
       </div>
-      <div style="font-size: 0.84rem; color: var(--text-muted);">
+      <div style="font-size: 0.82rem; color: var(--text-muted);">
         القسم: <strong id="activePlatformLabel" style="color: var(--neon-1);">PS5</strong> | الألعاب المعروضة: <strong id="gamesCountLabel">0</strong>
       </div>
     </div>
@@ -980,14 +1069,14 @@
     </div>
   </main>
 
-  <div class="bottom-dock">
+  <div id="bottomDock" class="bottom-dock hidden-dock">
     <div class="bottom-dock-inner">
       <div class="dock-storage-row">
         <div class="dock-storage-input-group">
-          <label for="consoleStorageInput" style="font-size: 0.78rem; font-weight: 800; color: var(--neon-1);">
-            💾 ذاكرة الجهاز (GB):
+          <label for="consoleStorageInput" style="font-size: 0.75rem; font-weight: 800; color: var(--neon-1);">
+            💾 ذاكرة (GB):
           </label>
-          <input id="consoleStorageInput" type="number" min="16" max="16000" step="1" style="width: 78px;" />
+          <input id="consoleStorageInput" type="number" min="16" max="16000" step="1" style="width: 72px;" />
           <select id="presetStorageSelect">
             <option value="">سعات</option>
             <option value="250">250 GB</option>
@@ -1016,8 +1105,8 @@
         </div>
         <div style="display: flex; gap: 6px; flex-wrap: wrap;">
           <button id="clearCartBtn" class="btn btn-danger btn-sm" type="button">تفريغ</button>
-          <button id="openCartModalBtn" class="btn btn-primary btn-sm" type="button">📋 السلة</button>
-          <button id="directWhatsappOrderBtn" class="btn btn-whatsapp btn-sm" type="button">📲 واتساب</button>
+          <button id="openCartModalBtn" class="btn btn-primary btn-sm" type="button">📋 صفحة الطلب</button>
+          <button id="directWhatsappOrderBtn" class="btn btn-whatsapp btn-sm" type="button">📲 إرسال واتساب</button>
         </div>
       </div>
     </div>
@@ -1214,7 +1303,7 @@
     </div>
   </div>
 
-  <!-- Setting Page 3: Add & Delete Games (With Select All & Bulk Delete) -->
+  <!-- Setting Page 3: Add & Delete Games -->
   <div id="singleGamePageModal" class="modal-backdrop" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-header">
@@ -1245,8 +1334,8 @@
           <input id="singleGamePrice" type="number" min="0" step="250" value="4000" />
         </div>
         <div class="field-group">
-          <label>رابط صورة خفيف (يُنصح به بدلاً من رفع ملف كبير)</label>
-          <input id="singleGameImgUrl" type="text" placeholder="https://... أو اتركه لغلاف تلقائي" />
+          <label>رابط صورة واضحة (يُنصح به لضمان أعلى وضوح بدون قص)</label>
+          <input id="singleGameImgUrl" type="text" placeholder="https://... أو اتركه لغلاف تلقائي واضح" />
           <input id="singleGameImgFile" type="file" accept="image/*" />
         </div>
       </div>
@@ -1293,11 +1382,11 @@
     </div>
   </div>
 
-  <!-- Setting Page 4: Bulk Add -->
+  <!-- Setting Page 4: Bulk Add + Bulk Images -->
   <div id="bulkGamePageModal" class="modal-backdrop" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-header">
-        <h2>📦 إضافة مجموعة ألعاب (شريط تحميل)</h2>
+        <h2>📦 إضافة مجموعة ألعاب وصور دفعة واحدة</h2>
         <button class="btn btn-danger btn-sm" data-close-modal="bulkGamePageModal" type="button">✖ إغلاق</button>
       </div>
       <div class="stack-fields">
@@ -1312,11 +1401,23 @@
         </div>
         <div class="field-group">
           <label>أسماء الألعاب (سطر لكل لعبة — مثال: اسم اللعبة أو اسم | حجم | سعر مخصص | رابط صورة)</label>
-          <textarea id="bulkGamesTextarea" rows="6" placeholder="Spider-Man 2
+          <textarea id="bulkGamesTextarea" rows="5" placeholder="Spider-Man 2
 God of War Ragnarok | 91
 GTA V | 96"></textarea>
         </div>
+
+        <div class="bulk-images-box">
+          <label for="bulkImagesFilesInput" style="font-size: 0.85rem; font-weight: 800; color: var(--neon-1);">
+            🖼️ إضافة صور دفعة واحدة (اختر عدة صور من جهازك أو الصق روابط صور)
+          </label>
+          <input id="bulkImagesFilesInput" type="file" accept="image/*" multiple />
+          <div id="bulkImagesSelectedCount" style="font-size: 0.78rem; color: var(--neon-3); font-weight: 700;">
+            الملفات المختارة: 0 صورة (تُطابق تلقائياً حسب اسم الملف أو بالترتيب)
+          </div>
+          <textarea id="bulkImagesUrlsTextarea" rows="3" placeholder="أو الصق روابط صور دفعة واحدة (سطر لكل رابط صورة)..."></textarea>
+        </div>
       </div>
+
       <div style="display: flex; gap: 10px; flex-wrap: wrap;">
         <button id="addBulkGamesBtn" class="btn btn-whatsapp" style="flex: 1; justify-content: center;" type="button">
           ⚡ بدء الإضافة مع شريط التحميل
@@ -1344,7 +1445,7 @@ GTA V | 96"></textarea>
         <button class="btn btn-danger btn-sm" data-close-modal="cloudSyncModal" type="button">✖ إغلاق</button>
       </div>
       <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 10px;">
-        لعمل المزامنة عبر <strong>JSONBin.io</strong>: ضع <strong>Bin ID</strong> صحيح (يفضل أن يكون Bin عام Public حتى يقرأه الزبائن بسهولة) و <strong>X-Master-Key</strong> خاص بحسابك، ثم اضغط <strong>نشر التحديث للزبائن الآن</strong>.
+        لعمل المزامنة عبر <strong>JSONBin.io</strong>: ضع <strong>Bin ID</strong> صحيح (Public) و <strong>X-Master-Key</strong> خاص بحسابك، ثم اضغط <strong>نشر التحديث للزبائن الآن</strong>.
       </p>
       <div id="cloudDiagnosticBox" class="cloud-status-box">
         حالة المزامنة: جاهز للفحص. اضغط «سحب من السحابة» أو «نشر التحديث للزبائن الآن» لمعرفة النتيجة التفصيلية.
@@ -1356,7 +1457,7 @@ GTA V | 96"></textarea>
         </div>
         <div class="field-group">
           <label>X-Master-Key أو X-Access-Key</label>
-          <input id="cloudApiKey" type="password" placeholder="$2a$10$..." />
+          <input id="cloudApiKey" type="text" autocomplete="off" placeholder="$2a$10$..." />
         </div>
       </div>
       <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;">
@@ -1375,12 +1476,12 @@ GTA V | 96"></textarea>
     </div>
   </div>
 
-  <!-- Cart Modal -->
+  <!-- Second Page / Checkout View: Cart & WhatsApp Order -->
   <div id="cartModal" class="modal-backdrop" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-header">
-        <h2>🛒 سلة الألعاب وبيانات الجهاز</h2>
-        <button class="btn btn-danger btn-sm" data-close-modal="cartModal" type="button">✖ إغلاق</button>
+        <h2>📋 صفحة إتمام الطلب وإرسال واتساب</h2>
+        <button class="btn btn-danger btn-sm" data-close-modal="cartModal" type="button">✖ رجوع للألعاب</button>
       </div>
       <div class="stack-fields">
         <div class="auto-serial-box">
@@ -1406,7 +1507,7 @@ GTA V | 96"></textarea>
         </div>
       </div>
       <div id="cartItemsContainer" class="cart-list"></div>
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 10px; border-top: 1px solid var(--border-soft);">
         <div>
           <div>إجمالي الحجم: <strong id="modalTotalSize">0 GB</strong></div>
           <div>إجمالي السعر: <strong id="modalTotalPrice">0 د.ع</strong></div>
@@ -1448,27 +1549,36 @@ GTA V | 96"></textarea>
     </div>
   </div>
 
-  <!-- Share Modal -->
+  <!-- Share Verification Modal -->
   <div id="shareModal" class="modal-backdrop" aria-hidden="true">
-    <div class="modal-card" style="max-width: 520px;">
+    <div class="modal-card" style="max-width: 530px;">
       <div class="modal-header">
-        <h2>🎁 مشاركة الموقع وألعاب مجانية</h2>
+        <h2>🎁 مشاركة مؤكدة وألعاب مجانية</h2>
         <button class="btn btn-danger btn-sm" data-close-modal="shareModal" type="button">✖ إغلاق</button>
       </div>
-      <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 14px;">
-        كل صديق تشارك معه الموقع يمنحك <strong>لعبة مجانية</strong> في رصيدك (5 أصدقاء = 5 ألعاب مجانية).
-      </p>
-      <div style="display: flex; gap: 8px; margin-bottom: 14px;">
+      <div class="verify-note-box">
+        حتى لا يأخذ أحد ألعاباً مجانية بشكل وهمي: اضغط <strong>«مشاركة الرابط الآن»</strong> أولاً، وبعد إتمام المشاركة اكتب اسم/حساب الصديق أو الجهة التي شاركت معها (3 أحرف على الأقل) ثم اضغط <strong>«تأكيد المشاركة الفعلية»</strong>.
+      </div>
+      <div style="display: flex; gap: 8px; margin-bottom: 12px;">
         <input id="shareLinkField" type="text" readonly />
         <button id="copyShareLinkBtn" class="btn btn-primary btn-sm" type="button">نسخ</button>
       </div>
+      <div class="stack-fields">
+        <button id="nativeShareActionBtn" class="btn btn-primary" style="width: 100%; justify-content: center;" type="button">
+          1️⃣ مشاركة الرابط الآن (واتساب / تيليغرام / أصدقاء)
+        </button>
+        <div class="field-group">
+          <label>2️⃣ تأكيد المشاركة: اكتب اسم صديق أو مجموعة شاركت معها</label>
+          <input id="shareRecipientInput" type="text" placeholder="مثال: علي - كروب ألعاب النجف" />
+        </div>
+      </div>
       <div style="padding: 12px; background: #090e1c; border-radius: 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;">
-        <span>رصيد الألعاب المجانية:</span>
+        <span>رصيد الألعاب المجانية المؤكدة:</span>
         <strong id="modalFreeGamesText" style="color: var(--neon-3); font-size: 1.05rem;">0 لعبة مجانية</strong>
       </div>
       <div style="display: flex; gap: 10px; flex-wrap: wrap;">
         <button id="modalIncrementShareBtn" class="btn btn-neon" style="flex: 1; justify-content: center;" type="button">
-          🚀 تأكيد مشاركة (+1 لعبة مجانية)
+          ✅ تأكيد المشاركة الفعلية (+1)
         </button>
         <button id="modalClaimFreeBtn" class="btn btn-whatsapp" style="flex: 1; justify-content: center;" type="button">
           💬 إرسال واتساب
@@ -1566,7 +1676,7 @@ GTA V | 96"></textarea>
         .trim();
     }
 
-    const STORAGE_KEY = "ps_neon_arcade_state_v13";
+    const STORAGE_KEY = "ps_neon_arcade_state_v17";
     const PLATFORMS = ["PS5", "PS4", "PS3", "PS2"];
     const defaultColors = {
       preset: "cyber",
@@ -1585,7 +1695,8 @@ GTA V | 96"></textarea>
     };
 
     function createPlaceholderCover(title, platform) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="280" viewBox="0 0 360 280"><rect width="360" height="280" fill="#0d152c"/><rect x="8" y="8" width="344" height="264" rx="12" fill="none" stroke="#00f0ff" stroke-width="3"/><text x="180" y="76" text-anchor="middle" fill="#00f0ff" font-family="sans-serif" font-size="26" font-weight="bold">${platform}</text><text x="180" y="155" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="20" font-weight="bold">${title.slice(0, 22)}</text></svg>`;
+      const safeTitle = title.replace(/[<>&"]/g, "").slice(0, 28);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#111b3a"/><stop offset="100%" stop-color="#070b16"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><rect x="16" y="16" width="768" height="418" rx="22" fill="none" stroke="#00f0ff" stroke-width="4"/><text x="400" y="135" text-anchor="middle" fill="#00f0ff" font-family="sans-serif" font-size="48" font-weight="900">${platform}</text><text x="400" y="245" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="38" font-weight="800">${safeTitle}</text><text x="400" y="330" text-anchor="middle" fill="#94a3b8" font-family="sans-serif" font-size="22" font-weight="700">PLAYSTATION ARCADE CATALOG</text></svg>`;
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
 
@@ -1624,6 +1735,7 @@ GTA V | 96"></textarea>
       },
       consoleStorageGB: 825,
       freeGamesEarned: 0,
+      shareLogs: [],
       cartIds: [],
       games: [
         { id: "g1", platform: "PS5", title: "Marvel's Spider-Man 2", sizeGB: 88, price: 4000, image: createPlaceholderCover("Spider-Man 2", "PS5") },
@@ -1637,7 +1749,7 @@ GTA V | 96"></textarea>
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("ps_neon_arcade_state_v12") || localStorage.getItem("ps_neon_arcade_state_v11");
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("ps_neon_arcade_state_v16") || localStorage.getItem("ps_neon_arcade_state_v15") || localStorage.getItem("ps_neon_arcade_state_v14") || localStorage.getItem("ps_neon_arcade_state_v13") || localStorage.getItem("ps_neon_arcade_state_v12") || localStorage.getItem("ps_neon_arcade_state_v11");
         if (!raw) return structuredClone(defaultState);
         const parsed = JSON.parse(raw);
         const mergedShop = {
@@ -1660,6 +1772,7 @@ GTA V | 96"></textarea>
             binId: (parsed.cloud && parsed.cloud.binId) ? String(parsed.cloud.binId).trim() : defaultState.cloud.binId,
             apiKey: (parsed.cloud && parsed.cloud.apiKey) ? String(parsed.cloud.apiKey).trim() : ""
           },
+          shareLogs: Array.isArray(parsed.shareLogs) ? parsed.shareLogs : [],
           games: Array.isArray(parsed.games) && parsed.games.length ? parsed.games : structuredClone(defaultState.games),
           cartIds: Array.isArray(parsed.cartIds) ? parsed.cartIds : []
         };
@@ -1677,6 +1790,7 @@ GTA V | 96"></textarea>
     let isSettingsUnlocked = false;
     let userEditedSingleSize = false;
     let saveTimer = null;
+    let shareAttemptTimestamp = 0;
     const dirtyPlatforms = new Set(PLATFORMS);
 
     function setCloudDiagnostic(msg, isError = false) {
@@ -1760,7 +1874,7 @@ GTA V | 96"></textarea>
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2500);
     }
 
     function getCartGames() {
@@ -1843,6 +1957,11 @@ GTA V | 96"></textarea>
         }
       }
 
+      const dock = document.getElementById("bottomDock");
+      if (dock) {
+        dock.classList.toggle("hidden-dock", count === 0);
+      }
+
       const capacityGB = Math.max(1, Number(state.consoleStorageGB || 825));
       const freeGB = capacityGB - usedGB;
       const pct = Math.min(100, (usedGB / capacityGB) * 100);
@@ -1858,7 +1977,7 @@ GTA V | 96"></textarea>
       document.getElementById("cartCountText").textContent = count;
       document.getElementById("cartPriceText").textContent = formatIQD(totalPrice);
 
-      document.getElementById("freeGamesCountBadge").textContent = `ألعاب مجانية: ${state.freeGamesEarned}`;
+      document.getElementById("freeGamesCountBadge").textContent = `ألعاب مجانية مؤكدة: ${state.freeGamesEarned}`;
       document.getElementById("modalFreeGamesText").textContent = `${state.freeGamesEarned} لعبة مجانية`;
       document.getElementById("modalTotalSize").textContent = `${usedGB.toFixed(1)} GB`;
       document.getElementById("modalTotalPrice").textContent = formatIQD(totalPrice);
@@ -2147,17 +2266,17 @@ GTA V | 96"></textarea>
 
         if (!res.ok) {
           const detail = dataJson?.message || `HTTP ${res.status}`;
-          const msg = `فشل السحب من السحابة (${detail}). تأكد من صحة Bin ID وأن الـ Bin عام (Public) أو المفتاح صحيح.`;
+          const msg = `تعذر السحب: ${detail}`;
           setCloudDiagnostic(msg, true);
-          if (!silent) showToast(`تعذر السحب: ${detail}`);
+          if (!silent) showToast(msg);
           return;
         }
 
         const remote = dataJson?.record;
         if (!remote || typeof remote !== "object") {
-          const msg = "تم الاتصال بالسحابة لكن سجل البيانات فارغ. اضغط «نشر التحديث للزبائن الآن» لتعبئته.";
+          const msg = "سجل السحابة فارغ حالياً.";
           setCloudDiagnostic(msg, true);
-          if (!silent) showToast("سجل السحابة فارغ حالياً");
+          if (!silent) showToast(msg);
           return;
         }
 
@@ -2188,9 +2307,9 @@ GTA V | 96"></textarea>
         }
 
         if (!updatedSomething) {
-          const msg = "تم الوصول إلى السحابة، لكن لا توجد ألعاب أو إعدادات محفوظة بداخلها بعد. اضغط «نشر التحديث للزبائن الآن».";
+          const msg = "لا توجد بيانات منشورة في السحابة بعد.";
           setCloudDiagnostic(msg, true);
-          if (!silent) showToast("السحابة لا تحتوي على بيانات منشورة بعد");
+          if (!silent) showToast(msg);
           return;
         }
 
@@ -2208,7 +2327,7 @@ GTA V | 96"></textarea>
         setCloudDiagnostic(okMsg, false);
         if (!silent) showToast("تم تحديث البيانات من السحابة بنجاح");
       } catch (err) {
-        const msg = `خطأ في الشبكة أو المتصفح أثناء السحب: ${err?.message || "تعذر الاتصال"}`;
+        const msg = `خطأ في الاتصال أثناء السحب: ${err?.message || "تعذر الاتصال"}`;
         setCloudDiagnostic(msg, true);
         if (!silent) showToast("تعذر الاتصال بالسحابة — تحقق من الإنترنت");
       }
@@ -2258,7 +2377,7 @@ GTA V | 96"></textarea>
 
         if (!res.ok) {
           const detail = respJson?.message || `HTTP ${res.status}`;
-          const msg = `فشل النشر (${detail}) — حجم البيانات ${sizeKB} KB. تأكد أن المفتاح X-Master-Key صحيح ويملك صلاحية الكتابة على هذا الـ Bin.`;
+          const msg = `فشل النشر (${detail}) — حجم البيانات ${sizeKB} KB.`;
           setCloudDiagnostic(msg, true);
           showToast(`فشل النشر: ${detail}`);
           return;
@@ -2269,7 +2388,7 @@ GTA V | 96"></textarea>
         setCloudDiagnostic(okMsg, false);
         showToast("تم نشر التحديث للزبائن مباشرة");
       } catch (err) {
-        const msg = `تعذر إرسال التحديث للسحابة (${err?.message || "خطأ اتصال"}). قد يكون حجم الصور المرفوعة كبيراً جداً.`;
+        const msg = `تعذر إرسال التحديث للسحابة (${err?.message || "خطأ اتصال"}).`;
         setCloudDiagnostic(msg, true);
         showToast("فشل النشر السحابي");
       } finally {
@@ -2313,6 +2432,17 @@ GTA V | 96"></textarea>
         `\n📋 *الألعاب:*\n${gamesLines}`
       ].filter(Boolean).join("\n"));
     }
+
+    document.getElementById("promoWhatsappBtn").addEventListener("click", () => {
+      SoundFX.success();
+      openWhatsappWithMessage([
+        `⚡ *استفسار وطلب عرض اليوم — ${state.shop.name}*`,
+        `🔥 *العرض:* ${state.promo.title}`,
+        `📝 *التفاصيل:* ${state.promo.desc}`,
+        `🕹️ *الجهاز:* ${activePlatform}`,
+        `💾 *ذاكرة الجهاز:* ${state.consoleStorageGB} GB`
+      ].join("\n"));
+    });
 
     const drawerBackdrop = document.getElementById("drawerBackdrop");
     function openDrawer() {
@@ -2553,20 +2683,20 @@ GTA V | 96"></textarea>
     document.getElementById("manageFilterPlatform").addEventListener("change", renderManageGamesList);
     document.getElementById("manageSearchInput").addEventListener("input", renderManageGamesList);
 
-    function readCompressedImageDataURL(file) {
+    function readHighResImageDataURL(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
-            const maxDim = 260;
+            const maxDim = 640;
             const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
             const canvas = document.createElement("canvas");
             canvas.width = Math.max(1, Math.round(img.width * scale));
             canvas.height = Math.max(1, Math.round(img.height * scale));
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", 0.65));
+            resolve(canvas.toDataURL("image/jpeg", 0.85));
           };
           img.onerror = () => resolve(reader.result);
           img.src = reader.result;
@@ -2574,6 +2704,20 @@ GTA V | 96"></textarea>
         reader.onerror = reject;
         reader.readAsDataURL(file);
       });
+    }
+
+    document.getElementById("bulkImagesFilesInput").addEventListener("change", (e) => {
+      const count = e.target.files?.length || 0;
+      document.getElementById("bulkImagesSelectedCount").textContent =
+        `الملفات المختارة: ${count} صورة (تُطابق تلقائياً حسب اسم الملف أو بالترتيب)`;
+    });
+
+    function normalizeMatchKey(str = "") {
+      return str
+        .toLowerCase()
+        .replace(/\.(jpg|jpeg|png|webp|gif|bmp)$/i, "")
+        .replace(/[^a-z0-9\u0600-\u06ff]+/g, "")
+        .trim();
     }
 
     document.getElementById("addSingleGameBtn").addEventListener("click", async () => {
@@ -2590,7 +2734,7 @@ GTA V | 96"></textarea>
       let image = document.getElementById("singleGameImgUrl").value.trim();
       const fileInput = document.getElementById("singleGameImgFile");
 
-      if (fileInput.files && fileInput.files[0]) image = await readCompressedImageDataURL(fileInput.files[0]);
+      if (fileInput.files && fileInput.files[0]) image = await readHighResImageDataURL(fileInput.files[0]);
       else if (!image) image = createPlaceholderCover(title, platform);
 
       const newGame = {
@@ -2651,7 +2795,25 @@ GTA V | 96"></textarea>
       document.body.classList.add("importing");
       progressFill.style.width = "0%";
       percentText.textContent = "0%";
-      statusText.textContent = `جاري تجهيز ${rawLines.length} لعبة...`;
+      statusText.textContent = "جاري تجهيز الصور والبيانات...";
+
+      // Prepare bulk uploaded images & bulk image URLs
+      const filesList = Array.from(document.getElementById("bulkImagesFilesInput")?.files || []);
+      const fileByKey = new Map();
+      const orderedFileDataUrls = [];
+
+      for (let i = 0; i < filesList.length; i++) {
+        const f = filesList[i];
+        const dataUrl = await readHighResImageDataURL(f);
+        orderedFileDataUrls.push(dataUrl);
+        const key = normalizeMatchKey(f.name);
+        if (key) fileByKey.set(key, dataUrl);
+      }
+
+      const urlLines = (document.getElementById("bulkImagesUrlsTextarea")?.value || "")
+        .split(/\r?\n/)
+        .map(u => u.trim())
+        .filter(Boolean);
 
       const total = rawLines.length;
       const batchSize = 35;
@@ -2665,7 +2827,26 @@ GTA V | 96"></textarea>
           const title = cleanDisplayTitle(parts[0]) || `Game ${idx + 1}`;
           const sizeGB = parts[1] ? Math.max(0.5, Number(parts[1]) || SmartSizeAI.estimateGB(title, platform)) : SmartSizeAI.estimateGB(title, platform);
           const price = parts[2] !== undefined && parts[2] !== "" ? Math.max(0, Number(parts[2]) || 0) : consolePrice;
-          const image = parts[3] || createPlaceholderCover(title, platform);
+
+          const titleKey = normalizeMatchKey(title);
+          let matchedByName = "";
+          if (titleKey && fileByKey.has(titleKey)) {
+            matchedByName = fileByKey.get(titleKey);
+          } else if (titleKey) {
+            for (const [k, imgUrl] of fileByKey.entries()) {
+              if (k.includes(titleKey) || titleKey.includes(k)) {
+                matchedByName = imgUrl;
+                break;
+              }
+            }
+          }
+
+          const image =
+            parts[3] ||
+            matchedByName ||
+            orderedFileDataUrls[idx] ||
+            urlLines[idx] ||
+            createPlaceholderCover(title, platform);
 
           newGames.push({
             id: `gb_${baseStamp}_${idx}`,
@@ -2692,6 +2873,11 @@ GTA V | 96"></textarea>
 
       document.body.classList.remove("importing");
       document.getElementById("bulkGamesTextarea").value = "";
+      document.getElementById("bulkImagesFilesInput").value = "";
+      document.getElementById("bulkImagesUrlsTextarea").value = "";
+      document.getElementById("bulkImagesSelectedCount").textContent =
+        "الملفات المختارة: 0 صورة (تُطابق تلقائياً حسب اسم الملف أو بالترتيب)";
+
       SoundFX.success();
       showToast(`تمت إضافة ${total} لعبة بنجاح`);
       if (activePlatform === platform) {
@@ -2766,11 +2952,11 @@ GTA V | 96"></textarea>
     document.getElementById("sendOrderWhatsappBtn").addEventListener("click", sendOrderToWhatsapp);
     document.getElementById("directWhatsappOrderBtn").addEventListener("click", () => {
       if (!selectedSet.size) {
-        showToast("اختر ألعاباً أولاً أو افتح السلة");
-        openModal("cartModal");
+        showToast("اختر ألعاباً أولاً");
         return;
       }
-      sendOrderToWhatsapp();
+      document.getElementById("customerConsoleType").value = activePlatform;
+      openModal("cartModal");
     });
 
     document.getElementById("openRequestGameBtn").addEventListener("click", () => openModal("requestGameModal"));
@@ -2791,41 +2977,82 @@ GTA V | 96"></textarea>
       ].filter(Boolean).join("\n"));
     });
 
-    function handleShareIncrement() {
+    async function triggerNativeShare() {
+      SoundFX.click();
+      shareAttemptTimestamp = Date.now();
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: state.shop.name,
+            text: `اختر ألعاب PlayStation الخاصة بك واحصل على ألعاب مجانية عبر ${state.shop.name}`,
+            url: window.location.href
+          });
+          showToast("تم فتح نافذة المشاركة — اكتب اسم الجهة/الصديق ثم أكد المشاركة");
+          return;
+        } catch {}
+      }
+      navigator.clipboard?.writeText(window.location.href).catch(() => {});
+      showToast("تم نسخ الرابط — شاركه مع صديقك ثم اكتب اسمه للتأكيد");
+    }
+
+    function confirmVerifiedShare() {
+      const recipient = (document.getElementById("shareRecipientInput")?.value || "").trim();
+      const elapsedMs = Date.now() - shareAttemptTimestamp;
+
+      if (!shareAttemptTimestamp || elapsedMs < 2000) {
+        showToast("اضغط «مشاركة الرابط الآن» أولاً وشارك الرابط فعلياً");
+        return;
+      }
+      if (recipient.length < 3) {
+        showToast("اكتب اسم صديق أو مجموعة شاركت معها (3 أحرف على الأقل)");
+        return;
+      }
+
+      const normalizedKey = recipient.toLowerCase();
+      if (state.shareLogs.some(item => item.key === normalizedKey)) {
+        showToast("تم تسجيل المشاركة مع هذا الاسم مسبقاً — شارك مع صديق آخر");
+        return;
+      }
+
       SoundFX.success();
+      state.shareLogs.push({ key: normalizedKey, label: recipient, at: new Date().toISOString() });
       state.freeGamesEarned += 1;
+      shareAttemptTimestamp = 0;
+      document.getElementById("shareRecipientInput").value = "";
       scheduleSaveState();
       renderStorageAndCart();
-      if (navigator.share) {
-        navigator.share({
-          title: state.shop.name,
-          text: `اختر ألعاب PlayStation الخاصة بك واحصل على ألعاب مجانية عبر ${state.shop.name}`,
-          url: window.location.href
-        }).catch(() => {});
-      }
-      showToast(`تمت إضافة لعبة مجانية! الرصيد: ${state.freeGamesEarned}`);
+      showToast(`تم تأكيد المشاركة وحصلت على لعبة مجانية! الرصيد: ${state.freeGamesEarned}`);
     }
 
     function claimFreeGamesWhatsapp() {
+      if (state.freeGamesEarned <= 0) {
+        showToast("أكّد مشاركة حقيقية مع صديق أولاً للحصول على لعبة مجانية");
+        openModal("shareModal");
+        return;
+      }
       SoundFX.success();
+      const lastLog = state.shareLogs[state.shareLogs.length - 1]?.label || "مشاركة مؤكدة";
       openWhatsappWithMessage([
-        `🎁 *مطالبة ألعاب مجانية — ${state.shop.name}*`,
+        `🎁 *مطالبة ألعاب مجانية مؤكدة — ${state.shop.name}*`,
         `🏆 *الألعاب المجانية المستحقة:* ${state.freeGamesEarned}`,
+        `✅ *آخر مشاركة مسجلة:* ${lastLog}`,
         `🕹️ *الجهاز:* ${activePlatform}`,
         `💾 *ذاكرة الجهاز:* ${state.consoleStorageGB} GB`
       ].join("\n"));
     }
 
     document.getElementById("openShareBtn").addEventListener("click", () => openModal("shareModal"));
-    document.getElementById("quickShareBtn").addEventListener("click", handleShareIncrement);
-    document.getElementById("modalIncrementShareBtn").addEventListener("click", handleShareIncrement);
+    document.getElementById("quickShareBtn").addEventListener("click", () => openModal("shareModal"));
+    document.getElementById("nativeShareActionBtn").addEventListener("click", triggerNativeShare);
+    document.getElementById("modalIncrementShareBtn").addEventListener("click", confirmVerifiedShare);
     document.getElementById("claimFreeWhatsappBtn").addEventListener("click", claimFreeGamesWhatsapp);
     document.getElementById("modalClaimFreeBtn").addEventListener("click", claimFreeGamesWhatsapp);
 
     document.getElementById("copyShareLinkBtn").addEventListener("click", () => {
       SoundFX.click();
+      shareAttemptTimestamp = Date.now();
       navigator.clipboard?.writeText(window.location.href).catch(() => {});
-      showToast("تم نسخ الرابط");
+      showToast("تم نسخ الرابط — شاركه الآن ثم أكد المشاركة");
     });
 
     // Boot
