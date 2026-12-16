@@ -52,14 +52,14 @@
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
-      padding-bottom: 135px;
+      padding-bottom: 145px;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(9, 13, 26, 0.95);
+      background: rgba(9, 13, 26, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-soft);
       padding: 12px 16px;
@@ -146,6 +146,12 @@
       border-color: var(--neon-1);
     }
 
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
     .btn-primary {
       background: linear-gradient(135deg, var(--ps-blue), var(--neon-1));
       color: #050914;
@@ -163,8 +169,8 @@
     }
 
     .btn-danger {
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.5);
       color: #fca5a5;
     }
 
@@ -290,6 +296,14 @@
       cursor: pointer;
     }
 
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--neon-1);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
     input:focus, select:focus, textarea:focus {
       border-color: var(--neon-1);
     }
@@ -365,7 +379,7 @@
     .game-cover-wrap {
       position: relative;
       width: 100%;
-      height: 235px;
+      height: 220px;
       background: #060913;
       display: flex;
       align-items: center;
@@ -413,7 +427,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.86rem;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
       color: var(--text-muted);
     }
 
@@ -445,11 +461,11 @@
       left: 0;
       right: 0;
       z-index: 45;
-      background: rgba(9, 14, 28, 0.96);
+      background: rgba(9, 14, 28, 0.97);
       backdrop-filter: blur(10px);
       border-top: 2px solid var(--neon-1);
       padding: 8px 14px 10px;
-      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.5);
     }
 
     .bottom-dock-inner {
@@ -624,6 +640,19 @@
       margin: 18px 0;
     }
 
+    .bulk-delete-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #080d1a;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+    }
+
     .manage-games-list {
       display: flex;
       flex-direction: column;
@@ -644,6 +673,14 @@
       padding: 10px 12px;
     }
 
+    .manage-game-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
     .manage-game-info {
       min-width: 0;
       flex: 1;
@@ -661,6 +698,18 @@
       font-size: 0.78rem;
       color: var(--text-muted);
       margin-top: 2px;
+    }
+
+    .cloud-status-box {
+      background: #080d1a;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      word-break: break-word;
     }
 
     .import-progress-box {
@@ -732,6 +781,16 @@
       z-index: 2;
     }
 
+    .auto-serial-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #080d1a;
+      border: 1px solid color-mix(in srgb, var(--neon-1) 45%, transparent);
+      border-radius: 12px;
+      padding: 11px 14px;
+    }
+
     .cart-list {
       display: flex;
       flex-direction: column;
@@ -766,6 +825,8 @@
       opacity: 0;
       pointer-events: none;
       transition: all 0.18s ease;
+      max-width: 92vw;
+      text-align: center;
     }
 
     .toast.show {
@@ -775,7 +836,7 @@
 
     @media (max-width: 768px) {
       body {
-        padding-bottom: 125px;
+        padding-bottom: 138px;
       }
       header {
         position: static;
@@ -808,17 +869,21 @@
         gap: 10px;
       }
       .game-cover-wrap {
-        height: 175px;
+        height: 155px;
       }
       .game-body {
-        padding: 10px;
+        padding: 9px;
         gap: 6px;
       }
       .game-title {
-        font-size: 0.88rem;
+        font-size: 0.86rem;
       }
       .game-meta {
-        font-size: 0.78rem;
+        font-size: 0.76rem;
+      }
+      .add-game-btn {
+        padding: 7px 8px;
+        font-size: 0.76rem;
       }
       .bottom-dock {
         padding: 7px 10px 8px;
@@ -1149,7 +1214,7 @@
     </div>
   </div>
 
-  <!-- Setting Page 3: Add & Delete Games -->
+  <!-- Setting Page 3: Add & Delete Games (With Select All & Bulk Delete) -->
   <div id="singleGamePageModal" class="modal-backdrop" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-header">
@@ -1193,7 +1258,7 @@
       <hr class="section-divider" />
 
       <div class="panel-title">
-        <span>🗑️ حذف الألعاب الموجودة</span>
+        <span>🗑️ إدارة وحذف الألعاب</span>
         <span id="manageGamesCountBadge" class="reward-badge">0 لعبة</span>
       </div>
 
@@ -1212,6 +1277,16 @@
           <label>بحث لحذف لعبة محددة</label>
           <input id="manageSearchInput" type="text" placeholder="اكتب اسم اللعبة لحذفها..." />
         </div>
+      </div>
+
+      <div class="bulk-delete-bar">
+        <label style="display: flex; align-items: center; gap: 7px; font-size: 0.84rem; font-weight: 800; cursor: pointer;">
+          <input id="selectAllManageCheckbox" type="checkbox" />
+          <span>تحديد الكل (<span id="selectedManageCount">0</span>)</span>
+        </label>
+        <button id="deleteSelectedGamesBtn" class="btn btn-danger btn-sm" type="button">
+          🗑️ حذف المحدد دفعة واحدة
+        </button>
       </div>
 
       <div id="manageGamesList" class="manage-games-list"></div>
@@ -1268,16 +1343,19 @@ GTA V | 96"></textarea>
         <h2>☁️ المزامنة السحابية والنسخ الاحتياطي</h2>
         <button class="btn btn-danger btn-sm" data-close-modal="cloudSyncModal" type="button">✖ إغلاق</button>
       </div>
-      <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 12px;">
-        عند ربط <strong>JSONBin.io</strong>، يقرأ الزبائن الألعاب وأسعار كل جهاز والألوان والعرض اليومي تلقائياً من السحابة، وكلما عدّلت شيئاً وضغطت <strong>نشر التحديث للزبائن</strong> يتحدث الموقع للجميع.
+      <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 10px;">
+        لعمل المزامنة عبر <strong>JSONBin.io</strong>: ضع <strong>Bin ID</strong> صحيح (يفضل أن يكون Bin عام Public حتى يقرأه الزبائن بسهولة) و <strong>X-Master-Key</strong> خاص بحسابك، ثم اضغط <strong>نشر التحديث للزبائن الآن</strong>.
       </p>
+      <div id="cloudDiagnosticBox" class="cloud-status-box">
+        حالة المزامنة: جاهز للفحص. اضغط «سحب من السحابة» أو «نشر التحديث للزبائن الآن» لمعرفة النتيجة التفصيلية.
+      </div>
       <div class="stack-fields">
         <div class="field-group">
           <label>Bin ID (معرّف المخزن السحابي)</label>
           <input id="cloudBinId" type="text" placeholder="مثال: 6b2191491b791d55a1f62ad4" />
         </div>
         <div class="field-group">
-          <label>X-Master-Key (مفتاح النشر من حسابك)</label>
+          <label>X-Master-Key أو X-Access-Key</label>
           <input id="cloudApiKey" type="password" placeholder="$2a$10$..." />
         </div>
       </div>
@@ -1305,6 +1383,10 @@ GTA V | 96"></textarea>
         <button class="btn btn-danger btn-sm" data-close-modal="cartModal" type="button">✖ إغلاق</button>
       </div>
       <div class="stack-fields">
+        <div class="auto-serial-box">
+          <span style="font-size: 0.85rem; font-weight: 800; color: var(--text-muted);">🔢 الرقم التسلسلي التلقائي للطلب:</span>
+          <strong id="autoSerialDisplay" style="color: var(--neon-1); font-size: 1rem;">ST-1</strong>
+        </div>
         <div class="field-group">
           <label>نوع الجهاز</label>
           <select id="customerConsoleType">
@@ -1317,10 +1399,6 @@ GTA V | 96"></textarea>
         <div class="field-group">
           <label>ذاكرة الجهاز (GB)</label>
           <input id="modalStorageInput" type="number" min="16" max="16000" />
-        </div>
-        <div class="field-group">
-          <label>الرقم التسلسلي للجهاز (Serial Number)</label>
-          <input id="customerSerialInput" type="text" placeholder="مثال: SN-592014" />
         </div>
         <div class="field-group">
           <label>اسم الزبون (اختياري)</label>
@@ -1488,7 +1566,7 @@ GTA V | 96"></textarea>
         .trim();
     }
 
-    const STORAGE_KEY = "ps_neon_arcade_state_v11";
+    const STORAGE_KEY = "ps_neon_arcade_state_v13";
     const PLATFORMS = ["PS5", "PS4", "PS3", "PS2"];
     const defaultColors = {
       preset: "cyber",
@@ -1526,6 +1604,7 @@ GTA V | 96"></textarea>
 
     const defaultState = {
       pin: "1234",
+      serialCounter: 1,
       shop: {
         name: "مركز ألعاب PlayStation",
         phone: "9647800000000",
@@ -1558,7 +1637,7 @@ GTA V | 96"></textarea>
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("ps_neon_arcade_state_v12") || localStorage.getItem("ps_neon_arcade_state_v11");
         if (!raw) return structuredClone(defaultState);
         const parsed = JSON.parse(raw);
         const mergedShop = {
@@ -1573,12 +1652,13 @@ GTA V | 96"></textarea>
           ...structuredClone(defaultState),
           ...parsed,
           pin: parsed.pin ? String(parsed.pin) : defaultState.pin,
+          serialCounter: Math.max(1, Number(parsed.serialCounter || 1)),
           shop: mergedShop,
           promo: { ...defaultState.promo, ...(parsed.promo || {}) },
           colors: { ...defaultColors, ...(parsed.colors || {}) },
           cloud: {
-            binId: (parsed.cloud && parsed.cloud.binId) ? parsed.cloud.binId : defaultState.cloud.binId,
-            apiKey: (parsed.cloud && parsed.cloud.apiKey) ? parsed.cloud.apiKey : ""
+            binId: (parsed.cloud && parsed.cloud.binId) ? String(parsed.cloud.binId).trim() : defaultState.cloud.binId,
+            apiKey: (parsed.cloud && parsed.cloud.apiKey) ? String(parsed.cloud.apiKey).trim() : ""
           },
           games: Array.isArray(parsed.games) && parsed.games.length ? parsed.games : structuredClone(defaultState.games),
           cartIds: Array.isArray(parsed.cartIds) ? parsed.cartIds : []
@@ -1591,6 +1671,7 @@ GTA V | 96"></textarea>
     let state = loadState();
     let gameByIdMap = new Map(state.games.map(g => [g.id, g]));
     let selectedSet = new Set(state.cartIds);
+    let manageSelectedSet = new Set();
     let activePlatform = "PS5";
     let searchQuery = "";
     let isSettingsUnlocked = false;
@@ -1598,10 +1679,36 @@ GTA V | 96"></textarea>
     let saveTimer = null;
     const dirtyPlatforms = new Set(PLATFORMS);
 
+    function setCloudDiagnostic(msg, isError = false) {
+      const box = document.getElementById("cloudDiagnosticBox");
+      if (!box) return;
+      box.style.borderColor = isError ? "rgba(239, 68, 68, 0.65)" : "rgba(0, 255, 136, 0.45)";
+      box.style.color = isError ? "#fca5a5" : "#bbf7d0";
+      box.textContent = msg;
+    }
+
+    function formatAutoSerial(num) {
+      return `ST-${Math.max(1, Number(num || 1))}`;
+    }
+
+    function updateAutoSerialDisplay() {
+      const el = document.getElementById("autoSerialDisplay");
+      if (el) el.textContent = formatAutoSerial(state.serialCounter);
+    }
+
+    function consumeAutoSerialNumber() {
+      const code = formatAutoSerial(state.serialCounter);
+      state.serialCounter = Math.max(1, Number(state.serialCounter || 1)) + 1;
+      updateAutoSerialDisplay();
+      scheduleSaveState();
+      return code;
+    }
+
     function rebuildGameIndex() {
       gameByIdMap = new Map(state.games.map(g => [g.id, g]));
       state.cartIds = state.cartIds.filter(id => gameByIdMap.has(id));
       selectedSet = new Set(state.cartIds);
+      manageSelectedSet = new Set(Array.from(manageSelectedSet).filter(id => gameByIdMap.has(id)));
     }
 
     function markPlatformsDirty(platforms = PLATFORMS) {
@@ -1653,11 +1760,7 @@ GTA V | 96"></textarea>
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 1800);
-    }
-
-    function generateSerialNumber() {
-      return `SN-${Math.floor(100000 + Math.random() * 900000)}`;
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
     function getCartGames() {
@@ -1716,8 +1819,9 @@ GTA V | 96"></textarea>
       document.getElementById("pricePS2").value = getConsolePrice("PS2");
 
       syncSingleGamePriceInput();
+      updateAutoSerialDisplay();
 
-      document.getElementById("cloudBinId").value = state.cloud.binId || defaultState.cloud.binId;
+      document.getElementById("cloudBinId").value = state.cloud.binId || "";
       document.getElementById("cloudApiKey").value = state.cloud.apiKey || "";
 
       document.getElementById("consoleStorageInput").value = state.consoleStorageGB;
@@ -1761,6 +1865,7 @@ GTA V | 96"></textarea>
     }
 
     function renderCartModalList() {
+      updateAutoSerialDisplay();
       const cartGames = getCartGames();
       const container = document.getElementById("cartItemsContainer");
       if (!cartGames.length) {
@@ -1864,35 +1969,59 @@ GTA V | 96"></textarea>
       document.getElementById("customerConsoleType").value = platform;
     }
 
-    function renderManageGamesList() {
+    function getFilteredManageGames() {
       const platFilter = document.getElementById("manageFilterPlatform").value;
       const query = document.getElementById("manageSearchInput").value.trim().toLowerCase();
-      const listEl = document.getElementById("manageGamesList");
-      const badgeEl = document.getElementById("manageGamesCountBadge");
-
-      const matches = state.games.filter(g => {
+      return state.games.filter(g => {
         const platOk = platFilter === "ALL" || g.platform === platFilter;
         const nameOk = !query || g.title.toLowerCase().includes(query);
         return platOk && nameOk;
       });
+    }
+
+    function syncManageSelectAllHeader(matches) {
+      const selectAllCb = document.getElementById("selectAllManageCheckbox");
+      const countEl = document.getElementById("selectedManageCount");
+      const visibleSelectedCount = matches.filter(g => manageSelectedSet.has(g.id)).length;
+      countEl.textContent = manageSelectedSet.size;
+      selectAllCb.checked = matches.length > 0 && visibleSelectedCount === matches.length;
+    }
+
+    function renderManageGamesList() {
+      const matches = getFilteredManageGames();
+      const listEl = document.getElementById("manageGamesList");
+      const badgeEl = document.getElementById("manageGamesCountBadge");
 
       badgeEl.textContent = `${matches.length} لعبة`;
+      syncManageSelectAllHeader(matches);
 
       if (!matches.length) {
         listEl.innerHTML = `<div style="color: var(--text-muted); padding: 10px; font-size: 0.86rem;">لا توجد ألعاب مطابقة للحذف.</div>`;
         return;
       }
 
-      listEl.innerHTML = matches.map(g => `
-        <div class="manage-game-row">
-          <div class="manage-game-info">
-            <div class="manage-game-name">${g.title}</div>
-            <div class="manage-game-sub">${g.platform} | 💾 ${g.sizeGB} GB | 💰 ${formatIQD(g.price)}</div>
+      listEl.innerHTML = matches.map(g => {
+        const checkedAttr = manageSelectedSet.has(g.id) ? "checked" : "";
+        return `
+          <div class="manage-game-row">
+            <div class="manage-game-left">
+              <input type="checkbox" ${checkedAttr} onchange="toggleManageGameSelect('${g.id}', this.checked)" />
+              <div class="manage-game-info">
+                <div class="manage-game-name">${g.title}</div>
+                <div class="manage-game-sub">${g.platform} | 💾 ${g.sizeGB} GB | 💰 ${formatIQD(g.price)}</div>
+              </div>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="deleteCatalogGame('${g.id}')" type="button">🗑️ حذف</button>
           </div>
-          <button class="btn btn-danger btn-sm" onclick="deleteCatalogGame('${g.id}')" type="button">🗑️ حذف</button>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
+
+    window.toggleManageGameSelect = function(gameId, isChecked) {
+      if (isChecked) manageSelectedSet.add(gameId);
+      else manageSelectedSet.delete(gameId);
+      syncManageSelectAllHeader(getFilteredManageGames());
+    };
 
     window.deleteCatalogGame = function(gameId) {
       const target = gameByIdMap.get(gameId);
@@ -1902,6 +2031,7 @@ GTA V | 96"></textarea>
       const plat = target.platform;
       state.games = state.games.filter(g => g.id !== gameId);
       selectedSet.delete(gameId);
+      manageSelectedSet.delete(gameId);
       state.cartIds = Array.from(selectedSet);
       rebuildGameIndex();
       markPlatformsDirty([plat]);
@@ -1916,6 +2046,47 @@ GTA V | 96"></textarea>
       }
       showToast(`تم حذف "${target.title}"`);
     };
+
+    document.getElementById("selectAllManageCheckbox").addEventListener("change", (e) => {
+      SoundFX.click();
+      const matches = getFilteredManageGames();
+      if (e.target.checked) {
+        matches.forEach(g => manageSelectedSet.add(g.id));
+      } else {
+        matches.forEach(g => manageSelectedSet.delete(g.id));
+      }
+      renderManageGamesList();
+    });
+
+    document.getElementById("deleteSelectedGamesBtn").addEventListener("click", () => {
+      if (!manageSelectedSet.size) {
+        showToast("اختر لعبة واحدة على الأقل أولاً");
+        return;
+      }
+      SoundFX.click();
+      const idsToDelete = Array.from(manageSelectedSet);
+      const affectedPlatforms = new Set();
+
+      idsToDelete.forEach(id => {
+        const g = gameByIdMap.get(id);
+        if (g) affectedPlatforms.add(g.platform);
+        selectedSet.delete(id);
+      });
+
+      state.games = state.games.filter(g => !manageSelectedSet.has(g.id));
+      manageSelectedSet.clear();
+      state.cartIds = Array.from(selectedSet);
+      rebuildGameIndex();
+      markPlatformsDirty(affectedPlatforms.size ? Array.from(affectedPlatforms) : PLATFORMS);
+      scheduleSaveState();
+
+      renderManageGamesList();
+      renderStorageAndCart();
+      renderCartModalList();
+      buildPlatformGridIfNeeded(activePlatform);
+      applySearchFilterOnActiveGrid();
+      showToast(`تم حذف ${idsToDelete.length} لعبة دفعة واحدة`);
+    });
 
     window.toggleGameInCart = function(gameId) {
       SoundFX.click();
@@ -1940,23 +2111,62 @@ GTA V | 96"></textarea>
       scheduleSaveState();
     };
 
+    function syncCloudInputsToState() {
+      const binInput = document.getElementById("cloudBinId")?.value?.trim();
+      const keyInput = document.getElementById("cloudApiKey")?.value?.trim();
+      if (binInput) state.cloud.binId = binInput;
+      if (typeof keyInput === "string" && document.getElementById("cloudApiKey")) {
+        state.cloud.apiKey = keyInput;
+      }
+      scheduleSaveState();
+    }
+
     async function pullFromCloud(silent = false) {
-      const binId = (state.cloud.binId || defaultState.cloud.binId || "").trim();
-      if (!binId) return;
+      syncCloudInputsToState();
+      const binId = (state.cloud.binId || "").trim();
+      if (!binId) {
+        const msg = "لم يتم إدخال Bin ID بعد.";
+        setCloudDiagnostic(msg, true);
+        if (!silent) showToast(msg);
+        return;
+      }
+
       try {
         const headers = {};
         if (state.cloud.apiKey) headers["X-Master-Key"] = state.cloud.apiKey.trim();
-        const res = await fetch(`https://api.jsonbin.io/v3/b/${binId}/latest?nocache=${Date.now()}`, {
+
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(binId)}/latest?nocache=${Date.now()}`, {
           headers,
           cache: "no-store"
         });
-        if (!res.ok) throw new Error("fetch failed");
-        const json = await res.json();
-        const remote = json.record || {};
-        if (Array.isArray(remote.games) && remote.games.length) {
-          state.games = remote.games;
+
+        let dataJson = null;
+        try {
+          dataJson = await res.json();
+        } catch {}
+
+        if (!res.ok) {
+          const detail = dataJson?.message || `HTTP ${res.status}`;
+          const msg = `فشل السحب من السحابة (${detail}). تأكد من صحة Bin ID وأن الـ Bin عام (Public) أو المفتاح صحيح.`;
+          setCloudDiagnostic(msg, true);
+          if (!silent) showToast(`تعذر السحب: ${detail}`);
+          return;
         }
-        if (remote.shop) {
+
+        const remote = dataJson?.record;
+        if (!remote || typeof remote !== "object") {
+          const msg = "تم الاتصال بالسحابة لكن سجل البيانات فارغ. اضغط «نشر التحديث للزبائن الآن» لتعبئته.";
+          setCloudDiagnostic(msg, true);
+          if (!silent) showToast("سجل السحابة فارغ حالياً");
+          return;
+        }
+
+        let updatedSomething = false;
+        if (Array.isArray(remote.games) && remote.games.length > 0) {
+          state.games = remote.games;
+          updatedSomething = true;
+        }
+        if (remote.shop && typeof remote.shop === "object") {
           state.shop = {
             ...state.shop,
             ...remote.shop,
@@ -1966,9 +2176,24 @@ GTA V | 96"></textarea>
               ...(remote.shop.consolePrices || {})
             }
           };
+          updatedSomething = true;
         }
-        if (remote.promo) state.promo = { ...state.promo, ...remote.promo };
-        if (remote.colors) state.colors = { ...state.colors, ...remote.colors };
+        if (remote.promo && typeof remote.promo === "object") {
+          state.promo = { ...state.promo, ...remote.promo };
+          updatedSomething = true;
+        }
+        if (remote.colors && typeof remote.colors === "object") {
+          state.colors = { ...state.colors, ...remote.colors };
+          updatedSomething = true;
+        }
+
+        if (!updatedSomething) {
+          const msg = "تم الوصول إلى السحابة، لكن لا توجد ألعاب أو إعدادات محفوظة بداخلها بعد. اضغط «نشر التحديث للزبائن الآن».";
+          setCloudDiagnostic(msg, true);
+          if (!silent) showToast("السحابة لا تحتوي على بيانات منشورة بعد");
+          return;
+        }
+
         rebuildGameIndex();
         markPlatformsDirty(PLATFORMS);
         scheduleSaveState();
@@ -1978,39 +2203,77 @@ GTA V | 96"></textarea>
         renderStorageAndCart();
         buildPlatformGridIfNeeded(activePlatform);
         applySearchFilterOnActiveGrid();
-        if (!silent) showToast("تم تحديث البيانات من السحابة");
-      } catch {
-        if (!silent) showToast("تعذر السحب — تأكد أن الـ Bin عام (Public)");
+
+        const okMsg = `تم السحب بنجاح (${state.games.length} لعبة) من Bin: ${binId}`;
+        setCloudDiagnostic(okMsg, false);
+        if (!silent) showToast("تم تحديث البيانات من السحابة بنجاح");
+      } catch (err) {
+        const msg = `خطأ في الشبكة أو المتصفح أثناء السحب: ${err?.message || "تعذر الاتصال"}`;
+        setCloudDiagnostic(msg, true);
+        if (!silent) showToast("تعذر الاتصال بالسحابة — تحقق من الإنترنت");
       }
     }
 
     async function pushToCloud() {
-      const binId = (state.cloud.binId || defaultState.cloud.binId || "").trim();
+      syncCloudInputsToState();
+      const binId = (state.cloud.binId || "").trim();
       const apiKey = (state.cloud.apiKey || "").trim();
+
       if (!binId || !apiKey) {
+        const msg = "أدخل Bin ID و X-Master-Key أولاً ثم أعد المحاولة.";
+        setCloudDiagnostic(msg, true);
         showToast("أدخل Bin ID و X-Master-Key أولاً");
         return;
       }
+
+      const pushBtn = document.getElementById("pushCloudBtn");
+      pushBtn.disabled = true;
+      setCloudDiagnostic("جاري رفع التحديثات إلى السحابة...", false);
+
       try {
         const payload = {
+          updatedAt: new Date().toISOString(),
           shop: state.shop,
           promo: state.promo,
           colors: state.colors,
           games: state.games
         };
-        const res = await fetch(`https://api.jsonbin.io/v3/b/${binId}`, {
+
+        const bodyStr = JSON.stringify(payload);
+        const sizeKB = (new Blob([bodyStr]).size / 1024).toFixed(1);
+
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(binId)}`, {
           method: "PUT",
           headers: {
             "Content-Type": "application/json",
             "X-Master-Key": apiKey
           },
-          body: JSON.stringify(payload)
+          body: bodyStr
         });
-        if (!res.ok) throw new Error("put failed");
+
+        let respJson = null;
+        try {
+          respJson = await res.json();
+        } catch {}
+
+        if (!res.ok) {
+          const detail = respJson?.message || `HTTP ${res.status}`;
+          const msg = `فشل النشر (${detail}) — حجم البيانات ${sizeKB} KB. تأكد أن المفتاح X-Master-Key صحيح ويملك صلاحية الكتابة على هذا الـ Bin.`;
+          setCloudDiagnostic(msg, true);
+          showToast(`فشل النشر: ${detail}`);
+          return;
+        }
+
         SoundFX.success();
+        const okMsg = `تم نشر التحديث للزبائن بنجاح (${state.games.length} لعبة، الحجم ${sizeKB} KB).`;
+        setCloudDiagnostic(okMsg, false);
         showToast("تم نشر التحديث للزبائن مباشرة");
-      } catch {
-        showToast("فشل النشر السحابي — ربما حجم الصور كبير");
+      } catch (err) {
+        const msg = `تعذر إرسال التحديث للسحابة (${err?.message || "خطأ اتصال"}). قد يكون حجم الصور المرفوعة كبيراً جداً.`;
+        setCloudDiagnostic(msg, true);
+        showToast("فشل النشر السحابي");
+      } finally {
+        pushBtn.disabled = false;
       }
     }
 
@@ -2032,7 +2295,7 @@ GTA V | 96"></textarea>
       SoundFX.success();
       const consoleType = document.getElementById("customerConsoleType").value || activePlatform;
       const storageVal = document.getElementById("modalStorageInput").value || state.consoleStorageGB;
-      const serialNumber = document.getElementById("customerSerialInput").value.trim() || generateSerialNumber();
+      const serialNumber = consumeAutoSerialNumber();
       const customerName = document.getElementById("customerNameInput").value.trim();
       const totalGB = cartGames.reduce((s, g) => s + Number(g.sizeGB || 0), 0);
       const totalPrice = cartGames.reduce((s, g) => s + Number(g.price || 0), 0);
@@ -2040,7 +2303,7 @@ GTA V | 96"></textarea>
 
       openWhatsappWithMessage([
         `🎮 *طلب ألعاب جديد — ${state.shop.name}*`,
-        `🔢 *الرقم التسلسلي للجهاز:* ${serialNumber}`,
+        `🔢 *الرقم التسلسلي التلقائي:* ${serialNumber}`,
         customerName ? `👤 *الزبون:* ${customerName}` : "",
         `🕹️ *نوع الجهاز:* ${consoleType}`,
         `💾 *ذاكرة الجهاز:* ${storageVal} GB`,
@@ -2069,6 +2332,10 @@ GTA V | 96"></textarea>
       if (id === "singleGamePageModal") {
         syncSingleGamePriceInput();
         renderManageGamesList();
+      }
+      if (id === "cloudSyncModal") {
+        document.getElementById("cloudBinId").value = state.cloud.binId || "";
+        document.getElementById("cloudApiKey").value = state.cloud.apiKey || "";
       }
       document.getElementById(id).classList.add("open");
     }
@@ -2292,14 +2559,14 @@ GTA V | 96"></textarea>
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
-            const maxDim = 320;
+            const maxDim = 260;
             const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
             const canvas = document.createElement("canvas");
             canvas.width = Math.max(1, Math.round(img.width * scale));
             canvas.height = Math.max(1, Math.round(img.height * scale));
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", 0.72));
+            resolve(canvas.toDataURL("image/jpeg", 0.65));
           };
           img.onerror = () => resolve(reader.result);
           img.src = reader.result;
@@ -2434,10 +2701,9 @@ GTA V | 96"></textarea>
     });
 
     document.getElementById("saveCloudConfigBtn").addEventListener("click", () => {
+      syncCloudInputsToState();
       SoundFX.success();
-      state.cloud.binId = document.getElementById("cloudBinId").value.trim() || defaultState.cloud.binId;
-      state.cloud.apiKey = document.getElementById("cloudApiKey").value.trim();
-      scheduleSaveState();
+      setCloudDiagnostic(`تم حفظ إعدادات الربط محلياً (Bin ID: ${state.cloud.binId || "غير محدد"}).`, false);
       showToast("تم حفظ إعدادات الربط السحابي");
     });
 
